@@ -266,6 +266,7 @@
         var r = rito.getBoundingClientRect();
         var total = rito.offsetHeight - window.innerHeight;
         var p = clamp(-r.top / total, 0, 1);
+        document.body.classList.toggle("in-rito", r.top <= 1 && r.bottom >= window.innerHeight - 1);
         var pos = p * (n - 1);
         var base = Math.min(Math.floor(pos), n - 1);
         var f = pos - base;
@@ -519,14 +520,14 @@
     var opt = menuSel.querySelector('option[value="' + params.get("menu").replace(/[^a-z]/g, "") + '"]');
     if (opt) menuSel.value = opt.value;
   }
-  if (params.get("persone")) guestsInput.value = clamp(parseInt(params.get("persone"), 10) || 2, 1, maxGuests);
+  if (params.get("persone") && parseInt(params.get("persone"), 10)) guestsInput.value = clamp(parseInt(params.get("persone"), 10), 1, maxGuests);
 
-  var syncPax = function () { if (paxMirror) paxMirror.textContent = guestsInput.value || "–"; };
+  var syncPax = function () { if (paxMirror) paxMirror.textContent = guestsInput.value ? guestsInput.value : "—"; };
   guestsInput.max = maxGuests;
   guestsInput.addEventListener("input", syncPax);
   $$("[data-step]", form).forEach(function (btn) {
     btn.addEventListener("click", function () {
-      guestsInput.value = clamp((parseInt(guestsInput.value, 10) || 2) + parseInt(btn.getAttribute("data-step"), 10), 1, maxGuests);
+      guestsInput.value = clamp((parseInt(guestsInput.value, 10) || 0) + parseInt(btn.getAttribute("data-step"), 10), 1, maxGuests);
       syncPax();
     });
   });
@@ -582,7 +583,7 @@
     fetch(booking.endpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); })
       .then(function () {
-        form.reset(); guestsInput.value = 2; syncPax();
+        form.reset(); guestsInput.value = ""; syncPax();
         if (stamp) stamp.classList.add("on");
         showStatus("ok", "<strong>Comanda ricevuta, grazie " + (data.nome || "").split(" ")[0] + "!</strong> Ti richiamiamo per confermare il tavolo.");
       })

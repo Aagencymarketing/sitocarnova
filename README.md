@@ -20,10 +20,11 @@ Header e footer sono ripetuti in ogni pagina: se si cambia la navigazione va agg
 ## Da completare
 
 - [x] **Logo**: scontornato dal file originale. `logo-carnova.png` (completo, hero), `logo-toro.png` (emblema), `logo-scritta.png` (scritta CARNOVA per header/footer). Se arriva un SVG vettoriale, sostituire mantenendo gli stessi nomi.
-- [ ] **Telefono, email, orari, social** → `assets/js/config.js` (finché vuoti il sito mostra "In arrivo").
+- [x] **Telefono**: +39 352 242 7457 (in `assets/js/config.js`).
+- [ ] **Email, orari, social** → `assets/js/config.js` (finché vuoti il sito mostra "In arrivo").
 - [ ] **CAP / comune** (00013 Fonte Nuova): da verificare con il cliente.
 - [ ] **Modulo prenotazioni**: impostare `booking.endpoint` in `config.js` (Formspree, webhook Make/Zapier o API route Vercel + Supabase). Il modulo invia JSON in POST con: `nome, telefono, email, data, orario, persone, menu, note, privacy, inviato_il, pagina`. Opzionale: `booking.slots` per le fasce orarie.
-- [ ] **Foto reali** (Massimo al banco, brace, sala, famiglia): le immagini attuali sono ritagli dei poster promozionali, segnaposto marcati `<!-- FOTO: ... -->`.
+- [ ] **Foto**: in uso 3 foto vere (`foto-banco-brace.jpg`, `foto-tartare-fumo.jpg`, `foto-crudi.jpg`) ma in bassa risoluzione (287-382 px): sostituirle con gli originali dal telefono, stessi nomi. Le immagini generate con AI sono state rimosse.
 - [ ] **Prezzi alla carta** in `menu.html` quando il listino è definitivo.
 - [ ] **Citazione** "Da piccolo, il mio animale preferito era la bistecca": confermare con Massimo.
 - [ ] **Famiglia** (`chi-siamo.html`): nomi della moglie e del figlio e chi fa cosa.

@@ -18,7 +18,7 @@ window.CARNOVA = {
   },
 
   // Formato visualizzato, es. "+39 06 1234 5678"
-  phone: "",
+  phone: "+39 352 242 7457",
   // Solo cifre con prefisso internazionale, es. "393331234567"
   whatsapp: "",
   email: "",
