@@ -199,7 +199,8 @@ p { margin: 0 0 1em; }
 /* Logo: quando arriva il file definitivo, sostituire il contenuto di .brand
    con <img src="assets/img/logo-carnova.png" alt="Carnova"> */
 .brand { display: flex; align-items: center; gap: 12px; line-height: 1; }
-.brand-mark { width: 48px; height: auto; flex: none; }
+.brand-mark { width: 46px; height: auto; flex: none; }
+.brand-name-img { height: 26px; width: auto; display: block; }
 .brand-text { display: flex; flex-direction: column; gap: 5px; }
 .brand-name {
   font-family: var(--font-display);
@@ -347,7 +348,12 @@ p { margin: 0 0 1em; }
   display: flex; flex-direction: column; align-items: center;
 }
 
-.hero-logo { position: relative; display: flex; flex-direction: column; align-items: center; margin-bottom: 36px; }
+.hero-logo { margin: 0 0 30px; line-height: 0; }
+.hero-logo-img {
+  width: min(470px, 78vw, 56svh);
+  height: auto;
+  filter: drop-shadow(0 0 28px rgba(217, 157, 116, .18));
+}
 .hero-emblem {
   width: clamp(150px, 20vw, 210px);
   height: auto;
