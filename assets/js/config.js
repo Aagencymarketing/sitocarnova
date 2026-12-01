@@ -1,0 +1,48 @@
+/* =========================================================
+   CARNOVA — dati del locale
+   Unico punto da aggiornare: tutte le pagine leggono da qui.
+   Lasciare "" (stringa vuota) per i dati non ancora disponibili:
+   il sito mostrerà "In arrivo" invece di un dato inventato.
+   ========================================================= */
+
+window.CARNOVA = {
+  name: "Carnova",
+
+  address: {
+    street: "Via Palombarese km 18,800",
+    locality: "Santa Lucia",
+    city: "Fonte Nuova",            // DA VERIFICARE con il cliente
+    province: "RM",
+    postalCode: "00013",            // DA VERIFICARE con il cliente
+    mapsQuery: "Via Palombarese km 18,800, Santa Lucia, Fonte Nuova RM"
+  },
+
+  // Formato visualizzato, es. "+39 06 1234 5678"
+  phone: "",
+  // Solo cifre con prefisso internazionale, es. "393331234567"
+  whatsapp: "",
+  email: "",
+
+  // Es. [{ days: "Martedì – Venerdì", time: "19:30 – 23:30" }, { days: "Sabato e Domenica", time: "12:30 – 15:00 · 19:30 – 23:30" }]
+  hours: [],
+
+  social: {
+    instagram: "",  // URL completo
+    facebook: "",
+    tiktok: ""
+  },
+
+  booking: {
+    // Endpoint che riceve il modulo in POST (JSON). Opzioni consigliate:
+    // Formspree, Getform, webhook Make/Zapier, oppure un'API route su Vercel
+    // che salva su Supabase / invia mail. Finché è vuoto il modulo
+    // non invia nulla e invita a telefonare.
+    endpoint: "",
+
+    // Fasce orarie del modulo. Se vuoto, compare un campo orario libero.
+    // Es. ["12:30", "13:00", "13:30", "19:30", "20:00", "20:30", "21:00", "21:30"]
+    slots: [],
+
+    maxGuests: 20
+  }
+};
