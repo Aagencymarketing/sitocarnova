@@ -6,10 +6,10 @@ Sito statico (HTML/CSS/JS, nessuna build) per **Carnova — Braceria a vista**, 
 
 | File | Contenuto |
 |---|---|
-| `index.html` | Intro col logo, hero con braci interattive (canvas), marquee dei tagli, il rito in scroll orizzontale con disegni a tratto, menù Experience con anteprima foto al passaggio del mouse, calcolatore "Fatti il conto", Massimo (contatore 40 anni), lavagna alla carta, cippo km 18,800 |
-| `menu.html` | Cartellini da macelleria appesi (i 3 menù), calcolatore, lavagna alla carta |
+| `index.html` | Intro col logo, hero con braci interattive (canvas), marquee dei tagli, il rito in scroll orizzontale con disegni a tratto, menù Experience con box "compreso" e anteprima foto al passaggio del mouse, il giro di antipasti (3 crudi + 3 cotti), Massimo (contatore 40 anni), lavagna alla carta, dove siamo |
+| `menu.html` | Cartellini da macelleria appesi (i 3 menù, con cosa è compreso), il giro di antipasti, lavagna alla carta |
 | `chi-siamo.html` | Timeline di Massimo che si accende allo scroll, come lavoriamo, la famiglia |
-| `contatti.html` | Info, mappa (caricata su consenso), **modulo prenotazione a forma di comanda** (precompilato dal calcolatore) |
+| `contatti.html` | Info, mappa (caricata su consenso), **modulo prenotazione a forma di comanda** (precompilato dal cartellino scelto) |
 | `privacy.html` | Bozza informativa (noindex), da completare con i dati del titolare |
 | `assets/js/config.js` | **Unico punto da aggiornare**: telefono, email, orari, social, endpoint prenotazioni |
 

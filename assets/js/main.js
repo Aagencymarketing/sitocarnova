@@ -365,67 +365,6 @@
   });
 
   /* =========================================================
-     Fatti il conto
-     ========================================================= */
-  var calc = $("#calc");
-  if (calc) {
-    var MENUS = {
-      tagliata:   { name: "Tagliata & Entrecôte", base: 35, rate: 7, g: "250 g", form: "tagliata" },
-      filetto:    { name: "Filetto",              base: 39, rate: 9, g: "200 g", form: "filetto" },
-      costata:    { name: "Costata",              base: 42, rate: 6, g: "500 g", form: "costata" },
-      fiorentina: { name: "Fiorentina in due",    base: 42, rate: 6, g: "1 kg ogni 2", form: "costata" }
-    };
-    var pax = 2, shown = 70;
-    var paxOut = $("#c-pax"), extra = $("#c-extra"), extraOut = $("#c-extra-out"), rateOut = $("#c-rate");
-    var lines = $("#c-lines"), totEl = $("#c-tot"), ppEl = $("#c-pp"), book = $("#c-book"), paxNote = $("#c-pax-note");
-
-    var cur = function () { var r = $('input[name="m"]:checked', calc); return r ? r.value : "tagliata"; };
-    var fmt = function (v) { return euro.format(v) + "€"; };
-    var row = function (a, b) { return '<div class="r-row"><span>' + a + "</span><span>" + b + "</span></div>"; };
-
-    var animateTotal = function (to) {
-      if (RM) { totEl.textContent = fmt(to); shown = to; return; }
-      var from = shown, t0 = performance.now();
-      (function step(now) {
-        var k = clamp((now - t0) / 450, 0, 1), v = from + (to - from) * (1 - Math.pow(1 - k, 3));
-        totEl.textContent = fmt(Math.round(v * 100) / 100);
-        if (k < 1) requestAnimationFrame(step); else shown = to;
-      })(t0);
-    };
-
-    var render = function () {
-      var key = cur(), m = MENUS[key], ex = parseInt(extra.value, 10) || 0;
-      var baseTot = pax * m.base, exTot = pax * (ex / 100) * m.rate, tot = baseTot + exTot;
-      paxOut.textContent = pax;
-      extraOut.textContent = ex + " g";
-      extra.style.setProperty("--fill", (ex / extra.max * 100) + "%");
-      rateOut.textContent = "+" + m.rate + "€ ogni 100 g in più";
-      paxNote.hidden = key !== "fiorentina";
-      var html = row(pax + " × " + m.name + " <small>(" + m.g + ")</small>", fmt(baseTot));
-      html += row("Giro di antipasti, contorno, acqua", "compresi");
-      if (ex) html += row("Carne in più: " + pax + " × " + ex + " g", fmt(exTot));
-      lines.innerHTML = html;
-      animateTotal(tot);
-      ppEl.textContent = fmt(Math.round(tot / pax * 100) / 100) + " a persona";
-      book.setAttribute("href", "contatti.html?menu=" + m.form + "&persone=" + pax + "#prenota");
-    };
-
-    calc.addEventListener("change", render);
-    extra.addEventListener("input", render);
-    $$("[data-c]", calc).forEach(function (b) {
-      b.addEventListener("click", function () { pax = clamp(pax + parseInt(b.getAttribute("data-c"), 10), 1, 30); render(); });
-    });
-    $$("[data-pick]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var r = $('input[name="m"][value="' + b.getAttribute("data-pick") + '"]', calc);
-        if (r) { r.checked = true; render(); }
-        $("#conto").scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" });
-      });
-    });
-    render();
-  }
-
-  /* =========================================================
      Dati del locale da config.js
      ========================================================= */
   var addr = C.address || {};

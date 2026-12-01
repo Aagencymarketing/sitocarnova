@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Gloock&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=202612011755">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612011804">
   <title>Carnova · Braceria a vista sulla Palombarese, Santa Lucia</title>
   <meta name="description" content="Carnova, braceria a vista in Via Palombarese km 18,800 a Santa Lucia. Scegli il pezzo al banco: lo tagliamo, lo pesiamo e lo cuociamo alla brace davanti a te. Menù Experience da 35 euro.">
   <meta property="og:type" content="restaurant">
@@ -75,7 +75,6 @@
           </div>
         </div>
       </div>
-      <div class="hero-hint" aria-hidden="true"><svg><use href="#i-mouse"/></svg><span class="hand">muovi il mouse, ravviva la brace</span></div>
       <div class="hero-scroll" aria-hidden="true">Scorri</div>
     </section>
 
@@ -183,15 +182,24 @@
             <h2 class="big split">Tre modi per assaggiare tutto.</h2>
           </div>
           <div>
-            <p class="lede">Prezzo fisso a persona. Il giro di antipasti crudi e cotti è uguale per tutti e tre: cambia solo la carne.</p>
+            <p class="lede">Prezzo fisso a persona, tutto compreso: prima della carne arriva il giro di antipasti crudi e cotti, poi contorno e acqua. Cambia solo il taglio.</p>
           </div>
+        </div>
+        <div class="incl-box fade">
+          <span class="incl-t">In ogni menù è compreso</span>
+          <ul>
+            <li><b>Giro di antipasti</b> crudi e cotti</li>
+            <li><b>Contorno</b></li>
+            <li><b>Acqua</b></li>
+          </ul>
+          <a href="#giro">Cosa c'è nel giro <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <ul class="cuts">
           <li class="cut">
             <a href="menu.html#tagliata" data-img="assets/img/tagliata.jpg">
               <span class="cut-n">I</span>
               <span class="cut-name">Tagliata &amp; Entrecôte</span>
-              <span class="cut-g">250 g di carne a crudo</span>
+              <span class="cut-g">250 g di carne a crudo<small>+ antipasti, contorno, acqua</small></span>
               <span class="cut-p">35€</span>
               <img class="cut-thumb" src="assets/img/tagliata.jpg" alt="Tagliata alla brace" loading="lazy" width="590" height="300">
             </a>
@@ -200,7 +208,7 @@
             <a href="menu.html#filetto" data-img="assets/img/filetto.jpg">
               <span class="cut-n">II</span>
               <span class="cut-name">Filetto</span>
-              <span class="cut-g">200 g di filetto a crudo</span>
+              <span class="cut-g">200 g di filetto a crudo<small>+ antipasti, contorno, acqua</small></span>
               <span class="cut-p">39€</span>
               <img class="cut-thumb" src="assets/img/filetto.jpg" alt="Filetto al pepe verde" loading="lazy" width="470" height="300">
             </a>
@@ -209,56 +217,40 @@
             <a href="menu.html#costata" data-img="assets/img/costata.jpg">
               <span class="cut-n">III</span>
               <span class="cut-name">Costata &amp; Fiorentina</span>
-              <span class="cut-g">costata 500 g, o fiorentina 1 kg in due</span>
+              <span class="cut-g">costata 500 g, o fiorentina 1 kg in due<small>+ antipasti, contorno, acqua</small></span>
               <span class="cut-p">42€</span>
               <img class="cut-thumb" src="assets/img/costata.jpg" alt="Costata alla brace" loading="lazy" width="560" height="330">
             </a>
           </li>
         </ul>
-        <div class="incl fade"><span>Giro di antipasti crudi e cotti</span><span>Contorno</span><span>Acqua</span></div>
       </div>
     </section>
 
-    <section class="conto" id="conto">
-      <div class="wrap conto-grid">
-        <div>
-          <span class="kicker">Fatti il conto</span>
-          <h2 class="big split">Il conto lo decidi tu.</h2>
-          <p class="lede">Prima di venire, fatti due conti. Scegli il menù, quanti siete e se volete più carne: il totale è questo.</p>
-          <form id="calc" onsubmit="return false">
-            <fieldset class="ctl">
-              <legend class="ctl-label">Il menù</legend>
-              <div class="seg">
-                <label><input type="radio" name="m" value="tagliata" checked><span>Tagliata &amp; Entrecôte · 35€</span></label>
-                <label><input type="radio" name="m" value="filetto"><span>Filetto · 39€</span></label>
-                <label><input type="radio" name="m" value="costata"><span>Costata · 42€</span></label>
-                <label><input type="radio" name="m" value="fiorentina"><span>Fiorentina in due · 42€</span></label>
-              </div>
-            </fieldset>
-            <div class="ctl">
-              <div class="ctl-label"><span>Quanti siete</span></div>
-              <div class="stepper">
-                <button type="button" data-c="-1" aria-label="Una persona in meno">−</button>
-                <output id="c-pax" aria-live="polite">2</output>
-                <button type="button" data-c="1" aria-label="Una persona in più">+</button>
-              </div>
-              <p class="ctl-note" id="c-pax-note" hidden>La fiorentina da 1 kg si divide in due.</p>
-            </div>
-            <div class="ctl">
-              <label class="ctl-label" for="c-extra"><span>Carne in più, a testa</span><output id="c-extra-out">0 g</output></label>
-              <input class="rng" type="range" id="c-extra" min="0" max="500" step="100" value="0">
-              <p class="ctl-note" id="c-rate">+7€ ogni 100 g</p>
-            </div>
-          </form>
+    <section class="giro" id="giro">
+      <div class="wrap">
+        <div class="giro-grid">
+          <div class="giro-big" aria-hidden="true"><span>3</span><i>+</i><span>3</span></div>
+          <div>
+            <span class="kicker">Compreso in ogni menù</span>
+            <h2 class="big split">Il giro di antipasti, crudi e cotti.</h2>
+            <p class="lede fade">Prima della carne arrivano tre assaggi di crudi e tre assaggi di cotti. Sono compresi nel prezzo di ogni menù Carnova Experience, insieme al contorno e all'acqua.</p>
+          </div>
         </div>
-        <div class="receipt fade" aria-live="polite">
-          <div class="receipt-head"><b>CARNOVA</b><small>Braceria a vista · il tuo conto</small></div>
-          <div class="r-lines" id="c-lines"></div>
-          <div class="r-tot"><span>Totale</span><b id="c-tot">70€</b></div>
-          <div class="r-pp" id="c-pp">35€ a persona</div>
-          <div class="r-foot">antipasti, contorno e acqua compresi</div>
-          <a class="btn" id="c-book" href="contatti.html#prenota">Prenota con questo menù <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
+        <ol class="plates">
+          <li><svg class="draw" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle class="soft" cx="50" cy="50" r="31"/><path class="hot" d="M36 50c0-10 28-12 28 0s-28 10-28 0z"/></svg><span>crudo</span></li>
+          <li><svg class="draw" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle class="soft" cx="50" cy="50" r="31"/><path class="hot" d="M38 44l24 0M36 52l28 0M40 60l20 0"/></svg><span>crudo</span></li>
+          <li><svg class="draw" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle class="soft" cx="50" cy="50" r="31"/><circle class="hot" cx="50" cy="50" r="11"/></svg><span>crudo</span></li>
+          <li><svg class="draw" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle class="soft" cx="50" cy="50" r="31"/><path d="M34 54c4-12 28-14 32 0-6 8-26 8-32 0z"/></svg><span>cotto</span></li>
+          <li><svg class="draw" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle class="soft" cx="50" cy="50" r="31"/><path d="M38 40h24v20H38zM38 50h24"/></svg><span>cotto</span></li>
+          <li><svg class="draw" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle class="soft" cx="50" cy="50" r="31"/><path d="M40 58c0-14 20-14 20 0M44 46c2-6 10-6 12 0"/></svg><span>cotto</span></li>
+        </ol>
+        <ul class="giro-sum fade">
+          <li><b>3</b> assaggi di crudi</li>
+          <li><b>3</b> assaggi di cotti</li>
+          <li><b>+</b> contorno</li>
+          <li><b>+</b> acqua</li>
+          <li class="eq">tutto nel prezzo del menù</li>
+        </ul>
       </div>
     </section>
 
@@ -300,21 +292,12 @@
     </section>
 
     <section class="dove" id="dove">
-      <div class="wrap dove-grid">
-        <div class="cippo fade" aria-hidden="true"><span class="km">km</span><span class="n">18,800</span><span class="rd">Via Palombarese</span></div>
+      <div class="wrap dove-row">
         <div>
           <span class="kicker">Dove siamo</span>
-          <h2 class="big split">Sulla Palombarese, al chilometro 18,800.</h2>
-          <p class="dove-addr fade" data-info="address">Via Palombarese km 18,800, Santa Lucia</p>
-          <div class="dove-meta fade">
-            <div><b>Telefono</b><a data-info="phone" href="#">In arrivo</a></div>
-            <div><b>Orari</b><span data-info="hours">Orari in arrivo</span></div>
-          </div>
-          <div class="hero-actions fade">
-            <a class="btn btn-cu magnetic" href="contatti.html#prenota">Prenota un tavolo <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn-line" data-info="maps" href="#" target="_blank" rel="noopener">Come arrivare</a>
-          </div>
+          <p class="dove-addr" data-info="address">Via Palombarese km 18,800, Santa Lucia</p>
         </div>
+        <a class="btn btn-line" data-info="maps" href="#" target="_blank" rel="noopener">Come arrivare <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </section>
 
@@ -353,7 +336,7 @@
     <a class="btn btn-cu" href="contatti.html#prenota">Prenota</a>
   </div>
 
-  <script src="assets/js/config.js?v=202612011755"></script>
-  <script src="assets/js/main.js?v=202612011755" defer></script>
+  <script src="assets/js/config.js?v=202612011804"></script>
+  <script src="assets/js/main.js?v=202612011804" defer></script>
 </body>
 </html>
