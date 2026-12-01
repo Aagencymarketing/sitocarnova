@@ -17,7 +17,7 @@ Header e footer sono ripetuti in ogni pagina: se si cambia la navigazione va agg
 
 ## Da completare
 
-- [ ] **Logo**: salvare il file in `assets/img/logo-carnova.png` (o `.svg`, sfondo trasparente) e sostituire i blocchi marcati `<!-- LOGO: ... -->` in header e hero.
+- [ ] **Logo**: attualmente `assets/img/logo-toro.png` è l'emblema del toro estratto dai poster e ricolorato in rame (bassa risoluzione all'origine). Sostituirlo con il file originale (PNG trasparente o SVG) mantenendo lo stesso nome.
 - [ ] **Telefono, email, orari, social** → `assets/js/config.js` (finché vuoti il sito mostra "In arrivo").
 - [ ] **CAP / comune** (00013 Fonte Nuova): da verificare con il cliente.
 - [ ] **Modulo prenotazioni**: impostare `booking.endpoint` in `config.js` (Formspree, webhook Make/Zapier o API route Vercel + Supabase). Il modulo invia JSON in POST con: `nome, telefono, email, data, orario, persone, menu, note, privacy, inviato_il, pagina`. Opzionale: `booking.slots` per le fasce orarie.
