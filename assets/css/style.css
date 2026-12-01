@@ -248,7 +248,7 @@ p { margin: 0 0 1em; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ---------- Il rito: scorrimento orizzontale ---------- */
-.rito { position: relative; height: 420vh; background: var(--ink); }
+.rito { position: relative; height: 420vh; height: 420svh; background: var(--ink); }
 .rito-sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; }
 .rito-head { padding: calc(var(--hdr) + 10px) var(--gut) 0; display: flex; justify-content: space-between; align-items: end; gap: 20px; }
 .rito-head h2 { font-size: clamp(1.8rem, 3.4vw, 3rem); }
@@ -276,18 +276,71 @@ p { margin: 0 0 1em; }
 }
 .draw .hot { stroke: var(--ember); }
 .draw .soft { stroke: var(--cu-500); }
+
+/* rito: contatore, bagliore dietro i disegni, versione mobile bloccata */
+.rito-meta { display: flex; align-items: center; gap: 18px; flex: 1; justify-content: flex-end; margin-bottom: 8px; }
+.rito-meta .rito-progress { margin-bottom: 0; }
+.rito-count { font-stretch: 70%; font-variation-settings: "wdth" 70; font-weight: 600; letter-spacing: .12em; color: var(--dim); white-space: nowrap; }
+.rito-count b { font-family: var(--f-display); font-weight: 400; font-size: 1.6rem; color: var(--cu-200); letter-spacing: 0; }
+.rito-art { position: relative; isolation: isolate; }
+.rito-art::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 80%; aspect-ratio: 1; z-index: -1;
+  transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 110, 40, .22), rgba(214, 154, 114, .06) 60%, transparent);
+  animation: breathe 4.5s ease-in-out infinite;
+}
+.rito-art::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 92%; aspect-ratio: 1; z-index: -1;
+  transform: translate(-50%, -50%); border-radius: 50%; border: 1px dashed var(--line);
+  animation: spin 60s linear infinite;
+}
+@keyframes breathe { 0%, 100% { opacity: .7; transform: translate(-50%, -50%) scale(.94); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); } }
+@keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+.rito-panel .rito-text { transition: opacity .5s, transform .6s var(--ease-out); }
+
 @media (max-width: 860px) {
-  .rito { height: auto; }
-  .rito-sticky { position: static; height: auto; }
-  .rito-track { flex-direction: column; width: 100%; transform: none !important; }
-  .rito-panel { width: 100%; grid-template-columns: 1fr; padding: 56px var(--gut); border-bottom: 1px solid var(--line); }
+  .rito { height: 400vh; height: 400svh; }
+  .rito-head { padding: calc(var(--hdr) + 2px) var(--gut) 0; align-items: center; }
+  .rito-head .kicker { margin-bottom: 6px; }
+  .rito-head h2 { font-size: 1.6rem; }
+  .rito-meta { flex: none; gap: 10px; flex-direction: column; align-items: flex-end; }
+  .rito-meta .rito-progress { width: 70px; flex: none; }
+  .rito-count b { font-size: 1.3rem; }
+  .rito-panel { grid-template-columns: 1fr; align-content: center; gap: 22px; padding: 0 var(--gut) 4svh; }
   .rito-art { order: -1; justify-items: start; }
-  .rito-art svg { width: 160px; }
-  .rito-num { font-size: 8rem; bottom: auto; top: 40px; right: var(--gut); }
-  .rito-progress { display: none; }
+  .rito-art svg { width: min(200px, 50vw); }
+  .rito-art::before, .rito-art::after { left: min(100px, 25vw); }
+  .rito-num { font-size: 11rem; bottom: 3svh; right: var(--gut); top: auto; }
+  .rito-text h3 { font-size: clamp(2.1rem, 9vw, 2.8rem); margin-bottom: 12px; }
+  .rito-text p { font-size: 1.02rem; }
 }
 
-/* ---------- Il banco: righe con anteprima ---------- */
+/* movimento ridotto: passaggi uno sotto l'altro */
+.rito.static { height: auto; }
+.rito.static .rito-sticky { position: static; height: auto; }
+.rito.static .rito-track { flex-direction: column; width: 100%; transform: none !important; }
+.rito.static .rito-panel { width: 100%; padding: 56px var(--gut); border-bottom: 1px solid var(--line); }
+.rito.static .rito-meta { display: none; }
+
+/* hero su mobile: tutto centrato */
+@media (max-width: 860px) {
+  .hero-grid > div:last-child { text-align: center; }
+  .hero-title .l2 { padding-left: 0; }
+  .hero-sub { margin-left: auto; margin-right: auto; }
+  .hero-actions { justify-content: center; }
+  .hero-scroll { display: none; }
+}
+
+/* intro: copre tutto lo schermo (anche sotto le barre di Safari) e nasconde la pagina finché non finisce */
+.js:not(.no-intro) .intro { inset: auto; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh; }
+@media (prefers-reduced-motion: no-preference) {
+  .js:not(.no-intro) .intro:not(.out) ~ main,
+  .js:not(.no-intro) .intro:not(.out) ~ .hdr,
+  .js:not(.no-intro) .intro:not(.out) ~ .foot { visibility: hidden; animation: intro-failsafe 0s 4s forwards; }
+}
+@keyframes intro-failsafe { to { visibility: visible; } }
+
+/* ---------- Il banco ---------- */
 .banco { padding: clamp(90px, 12vw, 160px) 0 clamp(70px, 9vw, 120px); }
 .banco-head { display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px 40px; align-items: end; margin-bottom: clamp(40px, 6vw, 70px); }
 .banco-head .hand { font-size: 1.3rem; color: var(--cu-200); transform: rotate(-2deg); display: inline-block; }
@@ -443,27 +496,6 @@ body.modal-open { overflow: hidden; }
 .incl-box a svg { width: 16px; height: 16px; }
 .tag-incl { font-size: .88rem; line-height: 1.45; border: 1.5px dashed rgba(42,26,17,.4); border-radius: 8px; padding: 10px 12px; margin: 14px 0 6px; }
 .tag-incl b { font-stretch: 70%; font-variation-settings: "wdth" 70; text-transform: uppercase; letter-spacing: .08em; color: var(--stamp); }
-
-/* ---------- Il giro di antipasti ---------- */
-.giro { padding: clamp(90px, 12vw, 150px) 0; background: var(--coal); border-block: 1px solid var(--line); }
-.giro-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(30px, 6vw, 90px); align-items: center; }
-@media (max-width: 860px) { .giro-grid { grid-template-columns: 1fr; } }
-.giro-big { font-family: var(--f-display); font-size: clamp(7rem, 17vw, 15rem); line-height: .8; display: flex; align-items: center; gap: .08em; }
-.giro-big span:first-child { color: var(--cu-300); }
-.giro-big span:last-child { color: transparent; -webkit-text-stroke: 1.5px var(--cu-300); }
-.giro-big i { font-style: normal; font-size: .45em; color: var(--dim); }
-.giro .lede { margin-top: 24px; }
-.plates { list-style: none; margin: clamp(50px, 7vw, 80px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(10px, 2vw, 28px); }
-@media (max-width: 700px) { .plates { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 26px; } }
-.plates li { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.plates svg { width: 100%; max-width: 130px; height: auto; overflow: visible; }
-.plates span { font-family: var(--f-hand); font-size: 1.2rem; color: var(--cu-200); }
-.plates li:nth-child(n+4) span { color: var(--muted); }
-.giro-sum { list-style: none; margin: clamp(36px, 5vw, 56px) 0 0; padding: 24px 0 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 34px; }
-.giro-sum li { color: var(--muted); font-size: 1.05rem; }
-.giro-sum b { font-family: var(--f-display); font-weight: 400; font-size: 1.8rem; color: var(--text); margin-right: 6px; }
-.giro-sum .eq { margin-left: auto; font-family: var(--f-hand); color: var(--cu-200); font-size: 1.35rem; transform: rotate(-2deg); }
-@media (max-width: 700px) { .giro-sum .eq { margin-left: 0; } }
 
 /* ---------- Dove siamo ---------- */
 .dove { padding: clamp(60px, 8vw, 100px) 0; border-top: 1px solid var(--line); }

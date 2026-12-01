@@ -247,48 +247,49 @@
   }, { threshold: 0.4 }) : null;
 
   /* =========================================================
-     Il rito: scorrimento orizzontale
+     Il rito: si blocca e cambia scheda a scatti (desktop e mobile)
      ========================================================= */
   var rito = $(".rito");
   if (rito) {
     var track = $(".rito-track", rito);
     var panels = $$(".rito-panel", rito);
     var prog = $(".rito-progress", rito);
+    var countEl = $(".rito-count b", rito);
     var arts = panels.map(function (p) { return $(".draw", p); });
     var n = panels.length;
-    var mobileMode = null;
-
-    var setupMode = function () {
-      var m = MOBILE.matches || RM;
-      if (m === mobileMode) return;
-      mobileMode = m;
-      if (m) {
-        track.style.transform = "";
-        arts.forEach(function (a) { if (!a) return; if (drawIO && !RM) drawIO.observe(a); else setDraw(a, 1); });
-      } else {
-        arts.forEach(function (a) { if (a && drawIO) drawIO.unobserve(a); });
-      }
-    };
-    var updateRito = function () {
-      if (mobileMode) return;
-      var r = rito.getBoundingClientRect();
-      var total = rito.offsetHeight - window.innerHeight;
-      var p = clamp(-r.top / total, 0, 1);
-      var maxX = track.scrollWidth - window.innerWidth;
-      track.style.transform = "translate3d(" + (-p * maxX).toFixed(1) + "px,0,0)";
-      if (prog) prog.style.setProperty("--p", p.toFixed(4));
-      var pos = p * (n - 1);
-      arts.forEach(function (a, i) {
-        if (!a) return;
-        var d = i === 0 ? clamp((window.innerHeight - r.top) / window.innerHeight, 0, 1) : clamp(pos - i + 1, 0, 1);
-        setDraw(a, d);
-      });
-    };
-    setupMode();
-    MOBILE.addEventListener ? MOBILE.addEventListener("change", function () { setupMode(); updateRito(); }) : null;
-    window.addEventListener("scroll", updateRito, { passive: true });
-    window.addEventListener("resize", updateRito);
-    updateRito();
+    if (RM) {
+      rito.classList.add("static");
+      arts.forEach(function (a) { if (a) setDraw(a, 1); });
+    } else {
+      var smooth = function (x) { return x * x * (3 - 2 * x); };
+      var updateRito = function () {
+        var r = rito.getBoundingClientRect();
+        var total = rito.offsetHeight - window.innerHeight;
+        var p = clamp(-r.top / total, 0, 1);
+        var pos = p * (n - 1);
+        var base = Math.min(Math.floor(pos), n - 1);
+        var f = pos - base;
+        // ogni scheda resta ferma per meta del suo tratto, poi scivola alla successiva
+        var e = base >= n - 1 ? n - 1 : base + smooth(clamp((f - 0.45) / 0.55, 0, 1));
+        var step = (track.scrollWidth - window.innerWidth) / (n - 1);
+        track.style.transform = "translate3d(" + (-e * step).toFixed(1) + "px,0,0)";
+        if (prog) prog.style.setProperty("--p", (e / (n - 1)).toFixed(4));
+        if (countEl) countEl.textContent = Math.round(e) + 1;
+        arts.forEach(function (a, i) {
+          if (!a) return;
+          var d = i === 0 ? clamp((window.innerHeight - r.top) / window.innerHeight, 0, 1) : clamp(e - i + 1, 0, 1);
+          setDraw(a, d);
+        });
+        panels.forEach(function (pn, i) {
+          var txt = pn.querySelector(".rito-text");
+          var dist = Math.abs(e - i);
+          txt.style.opacity = (1 - clamp(dist * 1.6, 0, 1)).toFixed(3);
+        });
+      };
+      window.addEventListener("scroll", updateRito, { passive: true });
+      window.addEventListener("resize", updateRito);
+      updateRito();
+    }
   }
   // gli altri disegni (fuori dal rito)
   $$(".draw").forEach(function (svg) {
