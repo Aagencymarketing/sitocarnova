@@ -6,12 +6,14 @@ Sito statico (HTML/CSS/JS, nessuna build) per **Carnova — Braceria a vista**, 
 
 | File | Contenuto |
 |---|---|
-| `index.html` | Home: hero, il rito (banco → brace), 3 menù Experience, Massimo, antipasti, alla carta, trasparenza, CTA |
-| `menu.html` | Menù Experience completi + carta a peso (senza prezzi, da confermare) |
-| `chi-siamo.html` | Storia di Massimo, metodo, famiglia |
-| `contatti.html` | Info, mappa (caricata su consenso), **modulo prenotazione** |
+| `index.html` | Intro col logo, hero con braci interattive (canvas), marquee dei tagli, il rito in scroll orizzontale con disegni a tratto, menù Experience con anteprima foto al passaggio del mouse, calcolatore "Fatti il conto", Massimo (contatore 40 anni), lavagna alla carta, cippo km 18,800 |
+| `menu.html` | Cartellini da macelleria appesi (i 3 menù), calcolatore, lavagna alla carta |
+| `chi-siamo.html` | Timeline di Massimo che si accende allo scroll, come lavoriamo, la famiglia |
+| `contatti.html` | Info, mappa (caricata su consenso), **modulo prenotazione a forma di comanda** (precompilato dal calcolatore) |
 | `privacy.html` | Bozza informativa (noindex), da completare con i dati del titolare |
 | `assets/js/config.js` | **Unico punto da aggiornare**: telefono, email, orari, social, endpoint prenotazioni |
+
+Caratteri: Gloock (titoli), Archivo (testo, anche in versione condensata), Kalam (scrittura a mano su lavagna/cartellini). Animazioni rispettano `prefers-reduced-motion`.
 
 Header e footer sono ripetuti in ogni pagina: se si cambia la navigazione va aggiornata in tutti i file `.html`.
 
@@ -24,6 +26,7 @@ Header e footer sono ripetuti in ogni pagina: se si cambia la navigazione va agg
 - [ ] **Foto reali** (Massimo al banco, brace, sala, famiglia): le immagini attuali sono ritagli dei poster promozionali, segnaposto marcati `<!-- FOTO: ... -->`.
 - [ ] **Prezzi alla carta** in `menu.html` quando il listino è definitivo.
 - [ ] **Citazione** "Da piccolo, il mio animale preferito era la bistecca": confermare con Massimo.
+- [ ] **Famiglia** (`chi-siamo.html`): nomi della moglie e del figlio e chi fa cosa.
 - [ ] **Privacy**: dati del titolare + validazione del consulente.
 
 ## Sviluppo locale
