@@ -24,7 +24,23 @@ window.CARNOVA = {
   email: "",
 
   // Es. [{ days: "Martedì – Venerdì", time: "19:30 – 23:30" }, { days: "Sabato e Domenica", time: "12:30 – 15:00 · 19:30 – 23:30" }]
-  hours: [],
+  hours: [
+    { days: "Martedì – Sabato", time: "12:00–15:00 · 19:30–23:00" },
+    { days: "Domenica", time: "12:00–15:00" },
+    { days: "Lunedì", time: "chiuso" }
+  ],
+
+  // Fasce in cui si può prenotare, per giorno della settimana (0 = domenica ... 6 = sabato).
+  // Usate dal modulo per avvisare se il giorno o l'ora scelti sono fuori orario.
+  openings: {
+    0: [["12:00", "15:00"]],
+    1: [],
+    2: [["12:00", "15:00"], ["19:30", "23:00"]],
+    3: [["12:00", "15:00"], ["19:30", "23:00"]],
+    4: [["12:00", "15:00"], ["19:30", "23:00"]],
+    5: [["12:00", "15:00"], ["19:30", "23:00"]],
+    6: [["12:00", "15:00"], ["19:30", "23:00"]]
+  },
 
   social: {
     instagram: "",  // URL completo

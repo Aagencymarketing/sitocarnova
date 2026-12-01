@@ -443,7 +443,7 @@
   var mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(addr.mapsQuery || fullAddress);
   var telHref = C.phone ? "tel:" + C.phone.replace(/[^\d+]/g, "") : "";
 
-  function pending(el, text) { el.textContent = text || "In arrivo"; el.classList.add("pending"); if (el.tagName === "A") el.removeAttribute("href"); }
+  function pending(el) { var row = el.closest("li") || el; row.hidden = true; }
 
   $$("[data-info]").forEach(function (el) {
     switch (el.getAttribute("data-info")) {
@@ -459,8 +459,13 @@
       case "hours":
         if (C.hours && C.hours.length) {
           el.innerHTML = "";
-          C.hours.forEach(function (h) { var s = document.createElement("span"); s.style.display = "block"; s.textContent = h.days + ": " + h.time; el.appendChild(s); });
-        } else pending(el, "Orari in arrivo");
+          C.hours.forEach(function (h) {
+            var row = document.createElement("span"); row.className = "hrow";
+            var d = document.createElement("b"); d.textContent = h.days;
+            var t = document.createElement("span"); t.textContent = h.time;
+            row.appendChild(d); row.appendChild(t); el.appendChild(row);
+          });
+        } else pending(el);
         break;
     }
   });
@@ -553,6 +558,18 @@
       else if (!String(el.value).trim()) msg = "Manca questo.";
       else if (el.type === "tel" && el.value.replace(/\D/g, "").length < 8) msg = "Numero non valido.";
       else if (el.id === "b-date" && el.min && el.value < el.min) msg = "Scegli un giorno da oggi in poi.";
+      else if (el.id === "b-date" && C.openings) {
+        var dd = new Date(el.value + "T12:00:00").getDay();
+        if (!(C.openings[dd] || []).length) msg = "Quel giorno siamo chiusi.";
+      }
+      else if (el.id === "b-time" && C.openings) {
+        var dv = $("#b-date", form).value;
+        if (dv) {
+          var ranges = C.openings[new Date(dv + "T12:00:00").getDay()] || [];
+          var ok2 = ranges.some(function (r) { return el.value >= r[0] && el.value < r[1]; });
+          if (ranges.length && !ok2) msg = "A quell'ora siamo chiusi: " + ranges.map(function (r) { return r[0] + "–" + r[1]; }).join(" e ") + ".";
+        }
+      }
       setError(el, msg);
       if (msg && ok) { ok = false; el.focus(); }
     });

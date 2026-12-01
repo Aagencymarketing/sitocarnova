@@ -21,7 +21,8 @@ Header e footer sono ripetuti in ogni pagina: se si cambia la navigazione va agg
 
 - [x] **Logo**: scontornato dal file originale. `logo-carnova.png` (completo, hero), `logo-toro.png` (emblema), `logo-scritta.png` (scritta CARNOVA per header/footer). Se arriva un SVG vettoriale, sostituire mantenendo gli stessi nomi.
 - [x] **Telefono**: +39 352 242 7457 (in `assets/js/config.js`).
-- [ ] **Email, orari, social** → `assets/js/config.js` (finché vuoti il sito mostra "In arrivo").
+- [x] **Orari**: mar–sab 12–15 e 19:30–23, dom 12–15, lun chiuso (`hours` e `openings` in `assets/js/config.js`; `openings` serve anche al modulo per bloccare giorni/ore di chiusura).
+- [ ] **Email, social** → `assets/js/config.js` (finché sono vuoti la riga non compare).
 - [ ] **CAP / comune** (00013 Fonte Nuova): da verificare con il cliente.
 - [ ] **Modulo prenotazioni**: impostare `booking.endpoint` in `config.js` (Formspree, webhook Make/Zapier o API route Vercel + Supabase). Il modulo invia JSON in POST con: `nome, telefono, email, data, orario, persone, menu, note, privacy, inviato_il, pagina`. Opzionale: `booking.slots` per le fasce orarie.
 - [ ] **Foto**: in uso 3 foto vere (`foto-banco-brace.jpg`, `foto-tartare-fumo.jpg`, `foto-crudi.jpg`) ma in bassa risoluzione (287-382 px): sostituirle con gli originali dal telefono, stessi nomi. Le immagini generate con AI sono state rimosse.
