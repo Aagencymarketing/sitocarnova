@@ -29,6 +29,10 @@ Header e footer sono ripetuti in ogni pagina: se si cambia la navigazione va agg
 - [ ] **Famiglia** (`chi-siamo.html`): nomi della moglie e del figlio e chi fa cosa.
 - [ ] **Privacy**: dati del titolare + validazione del consulente.
 
+## Cache
+
+CSS e JS sono richiamati con `?v=AAAAMMGGhhmm` e serviti con `max-age=0, must-revalidate`: dopo ogni modifica a CSS/JS aggiornare il numero `v=` in tutti gli `.html` (cerca e sostituisci) per forzare il browser a riscaricarli.
+
 ## Sviluppo locale
 
 ```bash
