@@ -725,3 +725,9 @@ body.modal-open { overflow: hidden; }
   /* privacy: titolo centrato, testo lungo a sinistra per leggibilità */
   .legal { text-align: left; }
 }
+
+/* Contatti su mobile/tablet: subito la comanda, poi indirizzo, contatti, orari e mappa */
+@media (max-width: 960px) {
+  .prenota-grid > .comanda-shadow { order: -1; }
+  .page-contatti .phero { padding-bottom: 28px; }
+}
