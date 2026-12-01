@@ -269,9 +269,9 @@
         var pos = p * (n - 1);
         var base = Math.min(Math.floor(pos), n - 1);
         var f = pos - base;
-        // ogni scheda resta ferma per meta del suo tratto, poi scivola alla successiva
-        var e = base >= n - 1 ? n - 1 : base + smooth(clamp((f - 0.45) / 0.55, 0, 1));
-        var step = (track.scrollWidth - window.innerWidth) / (n - 1);
+        // ogni scheda resta ferma e centrata all'inizio e alla fine del suo tratto, in mezzo scivola alla successiva
+        var e = base >= n - 1 ? n - 1 : base + smooth(clamp((f - 0.3) / 0.45, 0, 1));
+        var step = n > 1 ? panels[1].offsetLeft - panels[0].offsetLeft : 0;
         track.style.transform = "translate3d(" + (-e * step).toFixed(1) + "px,0,0)";
         if (prog) prog.style.setProperty("--p", (e / (n - 1)).toFixed(4));
         if (countEl) countEl.textContent = Math.round(e) + 1;

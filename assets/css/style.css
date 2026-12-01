@@ -117,7 +117,7 @@ p { margin: 0 0 1em; }
   opacity: 0; transition: opacity .4s;
 }
 .btn-cu:hover::after { opacity: 1; }
-.btn-line { border-color: var(--line-2); color: var(--cu-100); }
+.btn-line { border-color: var(--line-2); color: var(--cu-100); background: transparent; }
 .btn-line:hover { border-color: var(--cu-200); background: rgba(214, 154, 114, .08); }
 
 /* ---------- Intro (prima visita della sessione) ---------- */
@@ -659,4 +659,69 @@ body.modal-open { overflow: hidden; }
 @media (max-width: 700px) {
   .incl-box { flex-direction: column; align-items: flex-start; gap: 14px; }
   .incl-box ul { flex-direction: column; gap: 6px; }
+}
+
+/* =========================================================
+   MOBILE: composizione centrata su tutto il sito
+   (restano a sinistra solo i campi della comanda e le voci della lavagna)
+   ========================================================= */
+@media (max-width: 860px) {
+  .lede, .quote-hand, .count-cap { margin-left: auto; margin-right: auto; }
+
+  /* il rito */
+  .rito-panel { text-align: center; }
+  .rito-art { justify-items: center; }
+  .rito-art::before, .rito-art::after { left: 50%; }
+  .rito-text p { margin-left: auto; margin-right: auto; }
+  .rito-num { right: 50%; transform: translateX(50%); opacity: .35; }
+
+  /* menù */
+  .banco-head { text-align: center; }
+  .incl-box { align-items: center; text-align: center; }
+  .incl-box ul { align-items: center; }
+
+  /* Massimo */
+  .massimo-grid { text-align: center; }
+  .massimo-side { display: flex; flex-direction: column; align-items: center; }
+  .quote-hand { transform: rotate(-1.5deg); }
+
+  /* lavagna: titolo e nota già centrati */
+
+  /* dove siamo */
+  .dove-row { flex-direction: column; align-items: center; text-align: center; }
+
+  /* footer */
+  .foot-cta { flex-direction: column; align-items: center; text-align: center; }
+  .foot-cta h2 { margin: 0 auto; }
+  .foot-cols { text-align: center; }
+  .socials { justify-content: center; }
+  .foot-word { margin: 0 auto; }
+  .foot-bottom { flex-direction: column; align-items: center; text-align: center; }
+
+  /* pagine interne */
+  .phero { text-align: center; }
+  .phero h1 .l2 { padding-left: 0; }
+  .phero-row { flex-direction: column; align-items: center; text-align: center; }
+
+  /* chi siamo: timeline centrata con il pallino sopra ogni tappa */
+  .timeline { padding-left: 0; text-align: center; }
+  .timeline::before, .timeline::after { display: none; }
+  .timeline li { padding: 30px 0 56px; }
+  .timeline li::before { left: 50%; top: 0; margin-left: -7px; }
+  .timeline li:not(:last-child)::after {
+    content: ""; position: absolute; left: 50%; bottom: 12px; width: 1px; height: 30px;
+    background: linear-gradient(var(--cu-400), transparent);
+  }
+  .timeline p { margin-left: auto; margin-right: auto; }
+  .mani .wrap, .famiglia .wrap { text-align: center; }
+  .mano svg { margin-left: auto; margin-right: auto; }
+  .ruolo { text-align: center; padding-top: 22px; }
+  .ruolo .pos { position: static; display: block; margin-bottom: 6px; }
+
+  /* contatti: etichetta sopra il valore, tutto centrato (la comanda resta a sinistra) */
+  .phero + .prenota .info li { grid-template-columns: 1fr; gap: 4px; text-align: center; }
+  .comanda-head { text-align: left; }
+
+  /* privacy: titolo centrato, testo lungo a sinistra per leggibilità */
+  .legal { text-align: left; }
 }
