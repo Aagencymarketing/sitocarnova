@@ -297,29 +297,6 @@
   });
 
   /* =========================================================
-     Menù: anteprima foto che segue il mouse
-     ========================================================= */
-  var prev = $(".cut-preview");
-  if (prev && FINE) {
-    var pImg = $("img", prev);
-    var tx = 0, ty = 0, px = 0, py = 0, on = false;
-    $$(".cut a[data-img]").forEach(function (a) {
-      a.addEventListener("mouseenter", function (e) {
-        pImg.src = a.getAttribute("data-img");
-        if (!on) { px = tx = e.clientX; py = ty = e.clientY; }
-        on = true; prev.classList.add("on");
-      });
-      a.addEventListener("mouseleave", function () { on = false; prev.classList.remove("on"); });
-    });
-    document.addEventListener("mousemove", function (e) { tx = e.clientX + 30; ty = e.clientY; }, { passive: true });
-    (function follow() {
-      requestAnimationFrame(follow);
-      px += (tx - px) * 0.16; py += (ty - py) * 0.16;
-      prev.style.left = px.toFixed(1) + "px"; prev.style.top = py.toFixed(1) + "px";
-    })();
-  }
-
-  /* =========================================================
      Contatore 0 → 40
      ========================================================= */
   $$("[data-count]").forEach(function (el) {
@@ -355,14 +332,106 @@
   }
 
   /* =========================================================
-     Cartellini: dondolano quando li tocchi
+     Cartellini: dondolano; su mobile/tablet miniature che si aprono
      ========================================================= */
   $$(".tag").forEach(function (t) {
-    var swing = function () { t.classList.remove("swing"); void t.offsetWidth; t.classList.add("swing"); };
+    var swing = function () { if (t.closest(".tags.mini")) return; t.classList.remove("swing"); void t.offsetWidth; t.classList.add("swing"); };
     t.addEventListener("mouseenter", swing);
-    t.addEventListener("touchstart", swing, { passive: true });
     t.addEventListener("animationend", function (e) { if (e.animationName === "swing") t.classList.remove("swing"); });
   });
+
+  var tagsBox = $(".tags");
+  if (tagsBox) {
+    var SMALL = window.matchMedia("(max-width: 960px)");
+    var BASE_W = 320;
+    var hasZoom = !!(window.CSS && CSS.supports && CSS.supports("zoom", "0.5"));
+    var tagEls = $$(".tag", tagsBox);
+    var lastFocus = null, modal = null, slot = null, openTag = null;
+
+    var fit = function () {
+      var mini = SMALL.matches;
+      tagsBox.classList.toggle("mini", mini);
+      tagEls.forEach(function (t) {
+        var wrap = t.parentNode;
+        if (!mini) {
+          t.style.zoom = ""; t.style.transform = ""; t.style.transformOrigin = ""; t.style.animation = ""; wrap.style.height = "";
+          t.removeAttribute("role"); t.removeAttribute("tabindex"); t.removeAttribute("aria-label");
+          return;
+        }
+        var k = Math.min(1, wrap.clientWidth / BASE_W);
+        if (hasZoom) {
+          t.style.zoom = k.toFixed(4);
+        } else {
+          t.style.animation = "none"; t.style.transformOrigin = "0 0"; t.style.transform = "scale(" + k + ")";
+          wrap.style.height = (t.offsetHeight * k) + "px";
+        }
+        t.setAttribute("role", "button");
+        t.setAttribute("tabindex", "0");
+        var h = $("h3", t);
+        t.setAttribute("aria-label", "Apri il menù " + (h ? h.textContent : ""));
+      });
+    };
+
+    var closeModal = function (fromHistory) {
+      if (!openTag) return;
+      openTag = null;
+      modal.classList.remove("open");
+      document.body.classList.remove("modal-open");
+      setTimeout(function () { modal.hidden = true; slot.innerHTML = ""; }, 250);
+      if (!fromHistory) { try { if (history.state && history.state.tag) history.back(); } catch (e) {} }
+      if (lastFocus) lastFocus.focus({ preventScroll: true });
+    };
+
+    var buildModal = function () {
+      modal = document.createElement("div");
+      modal.className = "tag-modal";
+      modal.hidden = true;
+      modal.setAttribute("role", "dialog");
+      modal.setAttribute("aria-modal", "true");
+      modal.setAttribute("aria-label", "Menù");
+      modal.innerHTML = '<button class="tag-back" type="button"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Torna ai menù</button><div class="tag-modal-slot"></div>';
+      slot = $(".tag-modal-slot", modal);
+      document.body.appendChild(modal);
+      $(".tag-back", modal).addEventListener("click", function () { closeModal(false); });
+      modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && openTag) closeModal(false); });
+      window.addEventListener("popstate", function () { if (openTag) closeModal(true); });
+    };
+
+    var openModal = function (t) {
+      if (!modal) buildModal();
+      lastFocus = t;
+      openTag = t;
+      var clone = t.cloneNode(true);
+      clone.removeAttribute("role"); clone.removeAttribute("tabindex"); clone.removeAttribute("aria-label");
+      clone.removeAttribute("style"); clone.classList.remove("swing");
+      slot.innerHTML = "";
+      slot.appendChild(clone);
+      modal.hidden = false;
+      modal.scrollTop = 0;
+      document.body.classList.add("modal-open");
+      requestAnimationFrame(function () { modal.classList.add("open"); });
+      try { history.pushState({ tag: 1 }, ""); } catch (e) {}
+      $(".tag-back", modal).focus();
+    };
+
+    tagEls.forEach(function (t) {
+      t.addEventListener("click", function (e) {
+        if (!tagsBox.classList.contains("mini")) return;
+        e.preventDefault();
+        e.stopPropagation();
+        openModal(t);
+      }, true);
+      t.addEventListener("keydown", function (e) {
+        if (!tagsBox.classList.contains("mini")) return;
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(t); }
+      });
+    });
+
+    fit();
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(tagsBox);
+    else window.addEventListener("resize", fit);
+  }
 
   /* =========================================================
      Dati del locale da config.js

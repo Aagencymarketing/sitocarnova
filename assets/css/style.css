@@ -292,50 +292,9 @@ p { margin: 0 0 1em; }
 .banco-head { display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px 40px; align-items: end; margin-bottom: clamp(40px, 6vw, 70px); }
 .banco-head .hand { font-size: 1.3rem; color: var(--cu-200); transform: rotate(-2deg); display: inline-block; }
 @media (max-width: 860px) { .banco-head { grid-template-columns: 1fr; } }
-.cuts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.cut a {
-  display: grid; grid-template-columns: 70px minmax(0, 1fr) auto auto; align-items: center; gap: 24px;
-  padding: clamp(20px, 2.6vw, 34px) 0; border-bottom: 1px solid var(--line);
-  position: relative; isolation: isolate;
-}
-.cut a::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg, rgba(214,154,114,.09), transparent 70%);
-  transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease-out);
-}
-.cut a:hover::before { transform: scaleX(1); }
-.cut-n { font-stretch: 68%; font-variation-settings: "wdth" 68; color: var(--dim); font-weight: 600; letter-spacing: .1em; }
-.cut-name { font-family: var(--f-display); font-size: clamp(2.2rem, 5.4vw, 5rem); line-height: 1; transition: transform .6s var(--ease-out), color .3s; }
-.cut a:hover .cut-name { transform: translateX(18px); color: var(--cu-200); }
-.cut-g { color: var(--muted); font-size: .95rem; text-align: right; }
-.cut-g small { display: block; color: var(--cu-200); font-size: .82rem; margin-top: 2px; }
-.cut-p { font-family: var(--f-display); font-size: clamp(1.8rem, 3vw, 2.8rem); color: var(--cu-300); text-align: right; }
-.cut-thumb { display: none; }
-@media (max-width: 760px) {
-  .cut a { grid-template-columns: 1fr auto; gap: 6px 16px; }
-  .cut-n { grid-column: 1 / -1; }
-  .cut-name { grid-column: 1; grid-row: 2; }
-  .cut-p { grid-column: 2; grid-row: 2; }
-  .cut-g { grid-column: 1 / -1; grid-row: 3; text-align: left; }
-  .cut-g small { display: inline; margin-left: 6px; }
-  .cut-thumb { display: block; grid-column: 1 / -1; grid-row: 4; margin-top: 12px; border-radius: 10px; aspect-ratio: 16 / 8; object-fit: cover; width: 100%; }
-}
-.cut-preview {
-  position: fixed; left: 0; top: 0; z-index: 400; pointer-events: none;
-  width: 340px; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden;
-  opacity: 0; transform: translate3d(-50%, -50%, 0) scale(.85) rotate(-4deg);
-  transition: opacity .35s, transform .5s var(--ease-out);
-  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .9);
-}
-.cut-preview.on { opacity: 1; transform: translate3d(-50%, -50%, 0) scale(1) rotate(-2deg); }
-.cut-preview img { width: 100%; height: 100%; object-fit: cover; }
-@media (hover: none) { .cut-preview { display: none; } }
-
-
 /* ---------- Cartellini da macelleria ---------- */
 .tags-sec { padding: clamp(40px, 6vw, 80px) 0 clamp(90px, 12vw, 150px); }
 .tags { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 100px clamp(20px, 3vw, 46px); padding-top: 80px; }
-@media (max-width: 960px) { .tags { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; } }
 .tag-wrap { position: relative; display: flex; justify-content: center; }
 .tag-wrap::before { content: ""; position: absolute; top: -80px; left: 50%; width: 1px; height: 104px; background: linear-gradient(var(--cu-500), var(--cu-300)); }
 .tag-wrap::after { content: ""; position: absolute; top: -86px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--cu-400); box-shadow: 0 2px 6px rgba(0,0,0,.6); }
@@ -375,6 +334,43 @@ p { margin: 0 0 1em; }
 }
 .tag-btn:hover { color: var(--stamp); border-color: var(--stamp); }
 .tag-btn svg { width: 16px; height: 16px; }
+
+/* Cartellini su mobile/tablet: tutti e 3 affiancati in miniatura, si aprono al tocco */
+.tags-hint { display: none; }
+@media (max-width: 960px) {
+  .tags { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(8px, 2vw, 18px); padding-top: 54px; }
+  .tag-wrap { justify-content: flex-start; align-items: flex-start; min-width: 0; }
+  .tag-wrap::before { top: -50px; height: 62px; }
+  .tag-wrap::after { top: -54px; width: 8px; height: 8px; margin-left: -4px; }
+  .tags.mini .tag { width: 320px; flex: none; cursor: zoom-in; }
+  .tags.mini .tag:focus-visible { outline: 3px solid var(--cu-200); outline-offset: 4px; }
+  .tags-hint { display: block; text-align: center; color: var(--cu-200); font-size: 1.15rem; margin: 26px 0 0; transform: rotate(-1.5deg); }
+}
+
+.tag-modal {
+  position: fixed; inset: 0; z-index: 7000;
+  display: flex; flex-direction: column; align-items: center;
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: 18px 16px 40px;
+  background: rgba(8, 6, 5, .9); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  opacity: 0; transition: opacity .3s;
+}
+.tag-modal[hidden] { display: none; }
+.tag-modal.open { opacity: 1; }
+.tag-back {
+  max-width: 380px; width: 100%; margin: 0 auto 26px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 50px; border-radius: 999px; border: 1px solid var(--line-2);
+  background: rgba(11,8,7,.85); color: var(--cu-100); cursor: pointer;
+  font-stretch: 75%; font-variation-settings: "wdth" 75; text-transform: uppercase; font-weight: 700; letter-spacing: .08em; font-size: .95rem;
+}
+.tag-back svg { width: 18px; height: 18px; transform: rotate(180deg); }
+.tag-back:hover { border-color: var(--cu-200); }
+.tag-modal-slot { width: 100%; max-width: 380px; margin: 0 auto; position: relative; padding-top: 40px; flex: none; }
+.tag-modal-slot::before { content: ""; position: absolute; top: 0; left: 50%; width: 1px; height: 58px; background: linear-gradient(var(--cu-500), var(--cu-300)); }
+.tag-modal .tag { width: 100%; zoom: 1 !important; animation: tag-in .7s var(--ease-out) both; cursor: default; }
+@keyframes tag-in { 0% { transform: translateY(-30px) rotate(-6deg) scale(.6); opacity: 0; } 60% { transform: rotate(3deg) scale(1.02); opacity: 1; } 100% { transform: rotate(0) scale(1); } }
+body.modal-open { overflow: hidden; }
 
 /* ---------- Massimo ---------- */
 .massimo { padding: clamp(90px, 12vw, 160px) 0; }

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Gloock&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=202612011804">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612011812">
   <title>Carnova · Braceria a vista sulla Palombarese, Santa Lucia</title>
   <meta name="description" content="Carnova, braceria a vista in Via Palombarese km 18,800 a Santa Lucia. Scegli il pezzo al banco: lo tagliamo, lo pesiamo e lo cuociamo alla brace davanti a te. Menù Experience da 35 euro.">
   <meta property="og:type" content="restaurant">
@@ -194,35 +194,63 @@
           </ul>
           <a href="#giro">Cosa c'è nel giro <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
-        <ul class="cuts">
-          <li class="cut">
-            <a href="menu.html#tagliata" data-img="assets/img/tagliata.jpg">
-              <span class="cut-n">I</span>
-              <span class="cut-name">Tagliata &amp; Entrecôte</span>
-              <span class="cut-g">250 g di carne a crudo<small>+ antipasti, contorno, acqua</small></span>
-              <span class="cut-p">35€</span>
-              <img class="cut-thumb" src="assets/img/tagliata.jpg" alt="Tagliata alla brace" loading="lazy" width="590" height="300">
-            </a>
-          </li>
-          <li class="cut">
-            <a href="menu.html#filetto" data-img="assets/img/filetto.jpg">
-              <span class="cut-n">II</span>
-              <span class="cut-name">Filetto</span>
-              <span class="cut-g">200 g di filetto a crudo<small>+ antipasti, contorno, acqua</small></span>
-              <span class="cut-p">39€</span>
-              <img class="cut-thumb" src="assets/img/filetto.jpg" alt="Filetto al pepe verde" loading="lazy" width="470" height="300">
-            </a>
-          </li>
-          <li class="cut">
-            <a href="menu.html#costata" data-img="assets/img/costata.jpg">
-              <span class="cut-n">III</span>
-              <span class="cut-name">Costata &amp; Fiorentina</span>
-              <span class="cut-g">costata 500 g, o fiorentina 1 kg in due<small>+ antipasti, contorno, acqua</small></span>
-              <span class="cut-p">42€</span>
-              <img class="cut-thumb" src="assets/img/costata.jpg" alt="Costata alla brace" loading="lazy" width="560" height="330">
-            </a>
-          </li>
-        </ul>
+                <div class="tags">
+
+          <div class="tag-wrap" id="tagliata">
+            <article class="tag">
+              <span class="tag-kind">Carnova Experience</span>
+              <h3>Tagliata &amp; Entrecôte</h3>
+              <div class="tag-price"><b>35€</b><small>a persona</small></div>
+              <p class="tag-weight">250 g di carne a crudo</p>
+              <ul>
+                <li>ai porcini</li>
+                <li>al rosmarino</li>
+                <li>con rucola, pachino e grana</li>
+                <li>al balsamico</li>
+              </ul>
+              <p class="or">oppure</p>
+              <ul><li>entrecôte alla brace</li></ul>
+              <p class="tag-incl"><b>Compreso:</b> giro di antipasti crudi e cotti, contorno, acqua</p>
+              <span class="tag-extra">+7€ ogni 100 g in più</span><br>
+              <a class="tag-btn" href="contatti.html?menu=tagliata#prenota">Prenota questo menù <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </article>
+          </div>
+
+          <div class="tag-wrap" id="filetto">
+            <article class="tag">
+              <span class="tag-kind">Carnova Experience</span>
+              <h3>Filetto</h3>
+              <div class="tag-price"><b>39€</b><small>a persona</small></div>
+              <p class="tag-weight">200 g di filetto a crudo</p>
+              <ul>
+                <li>alla Tropea</li>
+                <li>al pepe verde</li>
+                <li>al Chianti</li>
+                <li>ai porcini</li>
+                <li>alla Carnova</li>
+              </ul>
+              <p class="tag-incl"><b>Compreso:</b> giro di antipasti crudi e cotti, contorno, acqua</p>
+              <span class="tag-extra">+9€ ogni 100 g in più</span><br>
+              <a class="tag-btn" href="contatti.html?menu=filetto#prenota">Prenota questo menù <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </article>
+          </div>
+
+          <div class="tag-wrap" id="costata">
+            <article class="tag">
+              <span class="tag-kind">Carnova Experience</span>
+              <h3>Costata &amp; Fiorentina</h3>
+              <div class="tag-price"><b>42€</b><small>a persona</small></div>
+              <p class="tag-weight">Costata da 500 g</p>
+              <p class="or">oppure</p>
+              <p class="tag-weight">Fiorentina da 1 kg, da dividere in due: 42€ a testa</p>
+              <p class="tag-incl"><b>Compreso:</b> giro di antipasti crudi e cotti, contorno, acqua</p>
+              <span class="tag-extra">+6€ ogni 100 g in più</span><br>
+              <a class="tag-btn" href="contatti.html?menu=costata#prenota">Prenota questo menù <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </article>
+          </div>
+
+        </div>
+        <p class="tags-hint hand">tocca un cartellino per aprirlo</p>
       </div>
     </section>
 
@@ -303,8 +331,6 @@
 
   </main>
 
-  <div class="cut-preview" aria-hidden="true"><img src="assets/img/tagliata.jpg" alt=""></div>
-
   <footer class="foot">
     <div class="wrap">
       <div class="foot-cta">
@@ -336,7 +362,7 @@
     <a class="btn btn-cu" href="contatti.html#prenota">Prenota</a>
   </div>
 
-  <script src="assets/js/config.js?v=202612011804"></script>
-  <script src="assets/js/main.js?v=202612011804" defer></script>
+  <script src="assets/js/config.js?v=202612011812"></script>
+  <script src="assets/js/main.js?v=202612011812" defer></script>
 </body>
 </html>
