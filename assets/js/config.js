@@ -14,8 +14,12 @@ window.CARNOVA = {
     city: "Fonte Nuova",            // DA VERIFICARE con il cliente
     province: "RM",
     postalCode: "00013",            // DA VERIFICARE con il cliente
-    mapsQuery: "Via Palombarese km 18,800, Santa Lucia, Fonte Nuova RM"
+    mapsQuery: "Carnova braceria a vista, Via Palombarese km 18,800, Fonte Nuova RM"
   },
+
+  // Link "Condividi" della scheda Google Maps del ristorante (es. https://maps.app.goo.gl/...).
+  // Se compilato, tutti i link "Come arrivare" usano questo e portano dritti al locale.
+  mapsUrl: "",
 
   // Formato visualizzato, es. "+39 06 1234 5678"
   phone: "+39 352 242 7457",

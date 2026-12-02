@@ -247,50 +247,28 @@
   }, { threshold: 0.4 }) : null;
 
   /* =========================================================
-     Il rito: si blocca e cambia scheda a scatti (desktop e mobile)
+     I passi: su mobile scorrono di lato, i pallini seguono la scheda
      ========================================================= */
-  var rito = $(".rito");
-  if (rito) {
-    var track = $(".rito-track", rito);
-    var panels = $$(".rito-panel", rito);
-    var prog = $(".rito-progress", rito);
-    var countEl = $(".rito-count b", rito);
-    var arts = panels.map(function (p) { return $(".draw", p); });
-    var n = panels.length;
-    if (RM) {
-      rito.classList.add("static");
-      arts.forEach(function (a) { if (a) setDraw(a, 1); });
-    } else {
-      var smooth = function (x) { return x * x * (3 - 2 * x); };
-      var updateRito = function () {
-        var r = rito.getBoundingClientRect();
-        var total = rito.offsetHeight - window.innerHeight;
-        var p = clamp(-r.top / total, 0, 1);
-        document.body.classList.toggle("in-rito", r.top <= 1 && r.bottom >= window.innerHeight - 1);
-        var pos = p * (n - 1);
-        var base = Math.min(Math.floor(pos), n - 1);
-        var f = pos - base;
-        // ogni scheda resta ferma e centrata all'inizio e alla fine del suo tratto, in mezzo scivola alla successiva
-        var e = base >= n - 1 ? n - 1 : base + smooth(clamp((f - 0.3) / 0.45, 0, 1));
-        var step = n > 1 ? panels[1].offsetLeft - panels[0].offsetLeft : 0;
-        track.style.transform = "translate3d(" + (-e * step).toFixed(1) + "px,0,0)";
-        if (prog) prog.style.setProperty("--p", (e / (n - 1)).toFixed(4));
-        if (countEl) countEl.textContent = Math.round(e) + 1;
-        arts.forEach(function (a, i) {
-          if (!a) return;
-          var d = i === 0 ? clamp((window.innerHeight - r.top) / window.innerHeight, 0, 1) : clamp(e - i + 1, 0, 1);
-          setDraw(a, d);
-        });
-        panels.forEach(function (pn, i) {
-          var txt = pn.querySelector(".rito-text");
-          var dist = Math.abs(e - i);
-          txt.style.opacity = (1 - clamp(dist * 1.6, 0, 1)).toFixed(3);
-        });
-      };
-      window.addEventListener("scroll", updateRito, { passive: true });
-      window.addEventListener("resize", updateRito);
-      updateRito();
-    }
+  var steps = $(".steps");
+  if (steps) {
+    var stepItems = $$(".step", steps);
+    var stepDots = $$(".steps-dots i");
+    var updDots = function () {
+      var c = steps.scrollLeft + steps.clientWidth / 2, best = 0, bd = Infinity;
+      stepItems.forEach(function (it, i) {
+        var d = Math.abs(it.offsetLeft + it.offsetWidth / 2 - c);
+        if (d < bd) { bd = d; best = i; }
+      });
+      stepDots.forEach(function (d, i) { d.classList.toggle("on", i === best); });
+    };
+    steps.addEventListener("scroll", updDots, { passive: true });
+    window.addEventListener("resize", updDots);
+    stepDots.forEach(function (d, i) {
+      d.addEventListener("click", function () {
+        steps.scrollTo({ left: stepItems[i].offsetLeft - (steps.clientWidth - stepItems[i].offsetWidth) / 2, behavior: RM ? "auto" : "smooth" });
+      });
+    });
+    updDots();
   }
   // gli altri disegni (fuori dal rito)
   $$(".draw").forEach(function (svg) {
@@ -440,7 +418,7 @@
      ========================================================= */
   var addr = C.address || {};
   var fullAddress = [addr.street, [addr.postalCode, addr.locality].filter(Boolean).join(" "), addr.city ? addr.city + (addr.province ? " (" + addr.province + ")" : "") : ""].filter(Boolean).join(", ");
-  var mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(addr.mapsQuery || fullAddress);
+  var mapsUrl = C.mapsUrl || ("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(addr.mapsQuery || fullAddress));
   var telHref = C.phone ? "tel:" + C.phone.replace(/[^\d+]/g, "") : "";
 
   function pending(el) { var row = el.closest("li") || el; row.hidden = true; }

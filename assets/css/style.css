@@ -790,3 +790,53 @@ body.in-rito .mobile-cta { transform: translateY(150%); }
 
 /* un elemento nascosto resta nascosto anche se ha un display impostato */
 [hidden] { display: none !important; }
+
+
+/* =========================================================
+   Passi "Dal banco alla brace": semplici, senza scorrimento bloccato
+   ========================================================= */
+.passi { padding: clamp(90px, 12vw, 150px) 0; }
+.passi-head { text-align: center; margin-bottom: clamp(40px, 6vw, 70px); }
+.passi-head .big { max-width: 16ch; margin: 0 auto; }
+.steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.step { position: relative; text-align: center; padding: 6px clamp(14px, 2vw, 30px) 20px; border-left: 1px solid var(--line); }
+.step:first-child { border-left: 0; }
+.step-art { position: relative; isolation: isolate; width: min(180px, 82%); aspect-ratio: 1; margin: 0 auto 16px; display: grid; place-items: center; }
+.step-art::before { content: ""; position: absolute; inset: 6%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 110, 40, .2), rgba(214, 154, 114, .05) 60%, transparent); }
+.step-art::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; border: 1px dashed var(--line); }
+.step-art svg { width: 80%; height: auto; overflow: visible; }
+.step-n { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-2); font-family: var(--f-display); font-size: 1.1rem; color: var(--cu-200); margin-bottom: 12px; }
+.step h3 { font-size: clamp(1.5rem, 2.1vw, 2rem); margin-bottom: 10px; }
+.step p { color: var(--muted); font-size: .98rem; max-width: 30ch; margin: 0 auto .6em; }
+.step .hand { color: var(--cu-200); font-size: 1.15rem; display: inline-block; transform: rotate(-2deg); }
+.steps-dots, .steps-hint { display: none; }
+@media (max-width: 960px) and (min-width: 641px) {
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 44px; }
+  .step:nth-child(3) { border-left: 0; }
+}
+@media (max-width: 640px) {
+  .steps {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 calc(-1 * var(--gut)); padding: 6px var(--gut) 12px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .steps::-webkit-scrollbar { display: none; }
+  .step, .step:first-child {
+    flex: 0 0 84%; scroll-snap-align: center;
+    border: 1px solid var(--line); border-radius: 18px; padding: 24px 18px 22px;
+    background: linear-gradient(180deg, rgba(214, 154, 114, .07), rgba(214, 154, 114, 0));
+  }
+  .step-art { width: 150px; }
+  .steps-dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+  .steps-dots i { width: 8px; height: 8px; border-radius: 4px; background: var(--line-2); cursor: pointer; transition: width .3s, background .3s; }
+  .steps-dots i.on { width: 24px; background: var(--cu-300); }
+  .steps-hint { display: block; text-align: center; color: var(--muted); font-size: 1.05rem; margin: 10px 0 0; }
+}
+
+/* Massimo: 55+ */
+.count sup { font-size: .36em; vertical-align: top; position: relative; top: .3em; margin-left: .03em; }
+
+/* cartellini: supplemento scritto per esteso */
+.tag-extra { display: block; transform: none; font-family: var(--f-body); font-size: .92rem; line-height: 1.4; color: var(--paper-ink); margin: 12px 0 16px; }
+.tag-extra b { display: block; font-family: var(--f-hand); font-weight: 700; font-size: 1.35rem; color: var(--stamp); transform: rotate(-2deg); transform-origin: left; margin-bottom: 2px; }
+.count sup { font-family: var(--f-body); font-weight: 700; font-size: .3em; top: .45em; color: var(--cu-300); }

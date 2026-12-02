@@ -6,9 +6,9 @@ Sito statico (HTML/CSS/JS, nessuna build) per **Carnova — Braceria a vista**, 
 
 | File | Contenuto |
 |---|---|
-| `index.html` | Intro col logo, hero con braci interattive (canvas), marquee dei tagli, il rito che si blocca e cambia scheda a scatti (desktop e mobile) con disegni a tratto, menù Experience con box "compreso" e cartellini da macelleria (su mobile e tablet: 3 miniature affiancate che si aprono al tocco, con "Torna ai menù"), Massimo (contatore 40 anni), lavagna alla carta, dove siamo |
+| `index.html` | Intro col logo, hero con braci interattive (canvas), marquee dei tagli, i 4 passi "Dal banco alla brace" (desktop: affiancati; mobile: schede da scorrere col dito con pallini) con disegni a tratto, menù Experience con box "compreso" e cartellini da macelleria (su mobile e tablet: 3 miniature affiancate che si aprono al tocco, con "Torna ai menù"), Massimo (contatore 55+ anni), lavagna alla carta, dove siamo |
 | `menu.html` | Cartellini da macelleria appesi (i 3 menù, con cosa è compreso), lavagna alla carta |
-| `chi-siamo.html` | Timeline di Massimo che si accende allo scroll, come lavoriamo, la famiglia |
+| `chi-siamo.html` | Storia di Massimo (timeline che si accende allo scroll) e come lavoriamo |
 | `contatti.html` | Info, mappa (caricata su consenso), **modulo prenotazione a forma di comanda** (precompilato dal cartellino scelto) |
 | `privacy.html` | Bozza informativa (noindex), da completare con i dati del titolare |
 | `assets/js/config.js` | **Unico punto da aggiornare**: telefono, email, orari, social, endpoint prenotazioni |
@@ -28,12 +28,17 @@ Header e footer sono ripetuti in ogni pagina: se si cambia la navigazione va agg
 - [ ] **Foto**: in uso 3 foto vere (`foto-banco-brace.jpg`, `foto-tartare-fumo.jpg`, `foto-crudi.jpg`) ma in bassa risoluzione (287-382 px): sostituirle con gli originali dal telefono, stessi nomi. Le immagini generate con AI sono state rimosse.
 - [ ] **Prezzi alla carta** in `menu.html` quando il listino è definitivo.
 - [ ] **Citazione** "Da piccolo, il mio animale preferito era la bistecca": confermare con Massimo.
-- [ ] **Famiglia** (`chi-siamo.html`): nomi della moglie e del figlio e chi fa cosa.
 - [ ] **Privacy**: dati del titolare + validazione del consulente.
 
 ## Cache
 
 CSS e JS sono richiamati con `?v=AAAAMMGGhhmm` e serviti con `max-age=0, must-revalidate`: dopo ogni modifica a CSS/JS aggiornare il numero `v=` in tutti gli `.html` (cerca e sostituisci) per forzare il browser a riscaricarli.
+
+## Modifiche dei proprietari in attesa di materiale
+
+- [ ] **Logo nuovo** indicato dai proprietari: da ricevere e sostituire (`logo-carnova.png`, `logo-toro.png`, `logo-scritta.png`).
+- [ ] **Menù completo con prezzi** dal PDF ufficiale: sostituirà la lavagna "Alla carta".
+- [ ] **Link Google Maps**: incollare in `mapsUrl` (config.js) il link "Condividi" della scheda Google del ristorante.
 
 ## Sviluppo locale
 
