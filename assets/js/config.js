@@ -19,7 +19,7 @@ window.CARNOVA = {
 
   // Link "Condividi" della scheda Google Maps del ristorante (es. https://maps.app.goo.gl/...).
   // Se compilato, tutti i link "Come arrivare" usano questo e portano dritti al locale.
-  mapsUrl: "https://share.google/Zv6vXJm17MitnbhAi",
+  mapsUrl: "https://maps.app.goo.gl/i4wjaAGQwt81JYU38",
 
   // Formato visualizzato, es. "+39 06 1234 5678"
   phone: "+39 352 242 7457",
