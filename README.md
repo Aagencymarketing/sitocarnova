@@ -37,7 +37,7 @@ CSS e JS sono richiamati con `?v=AAAAMMGGhhmm` e serviti con `max-age=0, must-re
 ## Modifiche dei proprietari in attesa di materiale
 
 - [ ] **Menù completo con prezzi** dal PDF ufficiale: sostituirà la lavagna "Alla carta".
-- [ ] **Link Google Maps**: incollare in `mapsUrl` (config.js) il link "Condividi" della scheda Google del ristorante.
+- [x] **Link Google Maps**: `mapsUrl` in config.js = link "Condividi" della scheda Google (usato da tutti i "Come arrivare").
 
 ## Sviluppo locale
 
