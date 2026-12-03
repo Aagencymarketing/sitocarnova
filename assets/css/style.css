@@ -840,3 +840,20 @@ body.in-rito .mobile-cta { transform: translateY(150%); }
 .tag-extra { display: block; transform: none; font-family: var(--f-body); font-size: .92rem; line-height: 1.4; color: var(--paper-ink); margin: 12px 0 16px; }
 .tag-extra b { display: block; font-family: var(--f-hand); font-weight: 700; font-size: 1.35rem; color: var(--stamp); transform: rotate(-2deg); transform-origin: left; margin-bottom: 2px; }
 .count sup { font-family: var(--f-body); font-weight: 700; font-size: .3em; top: .45em; color: var(--cu-300); }
+
+
+/* titoli: righe allineate, niente rientri a zigzag */
+.hero-title .l2, .phero h1 .l2 { padding-left: 0; }
+
+/* frase sotto il titolo su un solo rigo (desktop) */
+.hero-sub { max-width: none; }
+@media (min-width: 1100px) { .hero-sub { white-space: nowrap; font-size: 1.05rem; } }
+
+.nw { white-space: nowrap; }
+.count-cap { max-width: none; }
+
+/* CTA del footer: centrata, titolo su 2 righe piene, pulsante grande sotto */
+.foot-cta { flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 34px; }
+.foot-cta h2 { max-width: none; font-size: clamp(2.4rem, 5.6vw, 5.6rem); line-height: 1; margin: 0 auto; }
+.foot-cta h2 .l { display: block; }
+.foot-cta .btn { min-height: 62px; padding: 0 44px; font-size: 1.05rem; }
