@@ -425,7 +425,13 @@
 
   $$("[data-info]").forEach(function (el) {
     switch (el.getAttribute("data-info")) {
-      case "address": el.textContent = fullAddress; break;
+      case "address":
+        el.textContent = [addr.street, [addr.postalCode, addr.locality].filter(Boolean).join(" ")].filter(Boolean).join(", ") + ",";
+        if (addr.city) {
+          el.appendChild(document.createElement("br"));
+          el.appendChild(document.createTextNode(addr.city + (addr.province ? " (" + addr.province + ")" : "")));
+        }
+        break;
       case "address-short": el.textContent = (addr.street || "") + (addr.locality ? ", " + addr.locality : ""); break;
       case "maps": el.setAttribute("href", mapsUrl); break;
       case "phone":
