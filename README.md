@@ -19,7 +19,7 @@ Header e footer sono ripetuti in ogni pagina: se si cambia la navigazione va agg
 
 ## Da completare
 
-- [x] **Logo**: scontornato dal file originale. `logo-carnova.png` (completo, hero), `logo-toro.png` (emblema), `logo-scritta.png` (scritta CARNOVA per header/footer). Se arriva un SVG vettoriale, sostituire mantenendo gli stessi nomi.
+- [x] **Logo**: quello ufficiale dei proprietari (PDF vettoriale in `assets/brand/logo-carnova-originale.pdf`), renderizzato a 400 dpi e scontornato. `logo-carnova.png` (completo, hero), `logo-toro.png` (emblema), `logo-scritta.png` (scritta CARNOVA per header/footer). Se arriva un SVG vettoriale, sostituire mantenendo gli stessi nomi.
 - [x] **Telefono**: +39 352 242 7457 (in `assets/js/config.js`).
 - [x] **Orari**: mar–sab 12–15 e 19:30–23, dom 12–15, lun chiuso (`hours` e `openings` in `assets/js/config.js`; `openings` serve anche al modulo per bloccare giorni/ore di chiusura).
 - [ ] **Email, social** → `assets/js/config.js` (finché sono vuoti la riga non compare).
@@ -36,7 +36,6 @@ CSS e JS sono richiamati con `?v=AAAAMMGGhhmm` e serviti con `max-age=0, must-re
 
 ## Modifiche dei proprietari in attesa di materiale
 
-- [ ] **Logo nuovo** indicato dai proprietari: da ricevere e sostituire (`logo-carnova.png`, `logo-toro.png`, `logo-scritta.png`).
 - [ ] **Menù completo con prezzi** dal PDF ufficiale: sostituirà la lavagna "Alla carta".
 - [ ] **Link Google Maps**: incollare in `mapsUrl` (config.js) il link "Condividi" della scheda Google del ristorante.
 
