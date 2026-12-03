@@ -847,7 +847,7 @@ body.in-rito .mobile-cta { transform: translateY(150%); }
 
 /* frase sotto il titolo su un solo rigo (desktop) */
 .hero-sub { max-width: none; }
-@media (min-width: 1100px) { .hero-sub { white-space: nowrap; font-size: 1.05rem; } }
+@media (min-width: 1240px) { .hero-sub { white-space: nowrap; font-size: 1.05rem; } }
 
 .nw { white-space: nowrap; }
 .count-cap { max-width: none; }
@@ -869,3 +869,14 @@ body.in-rito .mobile-cta { transform: translateY(150%); }
 
 /* comanda: numero persone vuoto finché non si sceglie */
 #comanda-pax:empty::before { content: ""; display: inline-block; width: 1.4em; border-bottom: 2px solid var(--stamp); vertical-align: -2px; }
+
+/* a capo voluti solo su desktop */
+.dbr { display: none; }
+@media (min-width: 861px) {
+  .dbr { display: inline; }
+  .hero-title .l { white-space: nowrap; }
+  .banco-head h2 .l { display: block; white-space: nowrap; }
+  .step p { max-width: 36ch; }
+}
+@media (min-width: 861px) and (max-width: 1239px) { .hero-sub { max-width: 46ch; } }
+@media (min-width: 861px) { .step p { font-size: .95rem; } }
