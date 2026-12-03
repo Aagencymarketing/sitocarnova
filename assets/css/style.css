@@ -857,3 +857,15 @@ body.in-rito .mobile-cta { transform: translateY(150%); }
 .foot-cta h2 { max-width: none; font-size: clamp(2.4rem, 5.6vw, 5.6rem); line-height: 1; margin: 0 auto; }
 .foot-cta h2 .l { display: block; }
 .foot-cta .btn { min-height: 62px; padding: 0 44px; font-size: 1.05rem; }
+
+
+/* passi: titolo su 2 righe (Dal banco alla brace, / in 4 passi.) e testi su 3 righe */
+.passi-head .big { max-width: none; }
+.passi-head .big .l { display: block; }
+.step p { max-width: 34ch; }
+
+/* Massimo: titolo su meno righe */
+.massimo-grid h2.big { font-size: clamp(2.4rem, 4.4vw, 4.4rem); }
+
+/* comanda: numero persone vuoto finché non si sceglie */
+#comanda-pax:empty::before { content: ""; display: inline-block; width: 1.4em; border-bottom: 2px solid var(--stamp); vertical-align: -2px; }

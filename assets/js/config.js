@@ -29,8 +29,8 @@ window.CARNOVA = {
 
   // Es. [{ days: "Martedì – Venerdì", time: "19:30 – 23:30" }, { days: "Sabato e Domenica", time: "12:30 – 15:00 · 19:30 – 23:30" }]
   hours: [
-    { days: "Martedì – Sabato", time: "12:00–15:00 · 19:30–23:00" },
-    { days: "Domenica", time: "12:00–15:00" },
+    { days: "Da martedì a sabato", time: "12:00-15:00 e 19:30-23:00" },
+    { days: "Domenica", time: "12:00-15:00" },
     { days: "Lunedì", time: "chiuso" }
   ],
 

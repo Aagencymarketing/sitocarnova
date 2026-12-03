@@ -505,7 +505,7 @@
   }
   if (params.get("persone") && parseInt(params.get("persone"), 10)) guestsInput.value = clamp(parseInt(params.get("persone"), 10), 1, maxGuests);
 
-  var syncPax = function () { if (paxMirror) paxMirror.textContent = guestsInput.value ? guestsInput.value : "—"; };
+  var syncPax = function () { if (paxMirror) paxMirror.textContent = guestsInput.value ? guestsInput.value : ""; };
   guestsInput.max = maxGuests;
   guestsInput.addEventListener("input", syncPax);
   $$("[data-step]", form).forEach(function (btn) {
@@ -545,7 +545,7 @@
         if (dv) {
           var ranges = C.openings[new Date(dv + "T12:00:00").getDay()] || [];
           var ok2 = ranges.some(function (r) { return el.value >= r[0] && el.value < r[1]; });
-          if (ranges.length && !ok2) msg = "A quell'ora siamo chiusi: " + ranges.map(function (r) { return r[0] + "–" + r[1]; }).join(" e ") + ".";
+          if (ranges.length && !ok2) msg = "A quell'ora siamo chiusi: " + ranges.map(function (r) { return r[0] + "-" + r[1]; }).join(" e ") + ".";
         }
       }
       setError(el, msg);
@@ -574,7 +574,7 @@
     }
 
     var btn = $('button[type="submit"]', form), label = btn.innerHTML;
-    btn.disabled = true; btn.textContent = "Invio…";
+    btn.disabled = true; btn.textContent = "Invio in corso";
     fetch(booking.endpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); })
       .then(function () {

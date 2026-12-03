@@ -30,6 +30,13 @@ Header e footer sono ripetuti in ogni pagina: se si cambia la navigazione va agg
 - [ ] **Citazione** "Da piccolo, il mio animale preferito era la bistecca": confermare con Massimo.
 - [ ] **Privacy**: dati del titolare + validazione del consulente.
 
+## Regole di scrittura
+
+- Prezzi con € davanti: €35, €7.
+- Numeri sempre in cifre (3 menù, 4 passi, 5:30), mai a parole.
+- Niente puntini "·", lineette lunghe "—", puntini di sospensione "…" o frecce "→" nei testi: sono segni tipici dei testi generati con l'AI. Negli orari si usa il trattino normale (12:00-15:00).
+- Evitare le costruzioni a effetto ripetute ("Niente X e niente Y", "non X ma Y").
+
 ## Cache
 
 CSS e JS sono richiamati con `?v=AAAAMMGGhhmm` e serviti con `max-age=0, must-revalidate`: dopo ogni modifica a CSS/JS aggiornare il numero `v=` in tutti gli `.html` (cerca e sostituisci) per forzare il browser a riscaricarli.
