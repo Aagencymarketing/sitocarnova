@@ -43,7 +43,7 @@ CSS e JS sono richiamati con `?v=AAAAMMGGhhmm` e serviti con `max-age=0, must-re
 
 ## Modifiche dei proprietari in attesa di materiale
 
-- [ ] **Menù completo con prezzi** dal PDF ufficiale: sostituirà la lavagna "Alla carta".
+- [x] **Menù**: sono i 3 menù Carnova Experience delle locandine ufficiali (Tagliata €35, Filetto €39, Costata e Fiorentina €45; antipasti, contorno a scelta e acqua compresi). Non esiste un PDF a parte. Le locandine non vanno pubblicate: le foto sono generate con AI.
 - [x] **Link Google Maps**: `mapsUrl` in config.js = link "Condividi" della scheda Google (usato da tutti i "Come arrivare").
 
 ## Sviluppo locale
