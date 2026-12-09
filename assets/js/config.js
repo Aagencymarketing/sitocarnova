@@ -11,10 +11,10 @@ window.CARNOVA = {
   address: {
     street: "Via Palombarese km 18,800",
     locality: "Santa Lucia",
-    city: "Fonte Nuova",            // DA VERIFICARE con il cliente
+    city: "Guidonia Montecelio",
     province: "RM",
-    postalCode: "00013",            // DA VERIFICARE con il cliente
-    mapsQuery: "Carnova braceria a vista, Via Palombarese km 18,800, Fonte Nuova RM"
+    postalCode: "00012",
+    mapsQuery: "Carnova braceria a vista, Via Palombarese km 18,800, Guidonia Montecelio RM"
   },
 
   // Link "Condividi" della scheda Google Maps del ristorante (es. https://maps.app.goo.gl/...).
