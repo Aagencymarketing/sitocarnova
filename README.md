@@ -6,8 +6,9 @@ Sito statico (HTML/CSS/JS, nessuna build) per **Carnova — Braceria a vista**, 
 
 | File | Contenuto |
 |---|---|
-| `index.html` | Intro col logo, hero con braci interattive (canvas), marquee dei tagli, i 4 passi "Dal banco alla brace" (desktop: affiancati; mobile: schede da scorrere col dito con pallini) con disegni a tratto, menù Experience con box "compreso" e cartellini da macelleria (su mobile e tablet: 3 miniature affiancate che si aprono al tocco, con "Torna ai menù"), Massimo (contatore 55+ anni), lavagna alla carta, dove siamo |
-| `menu.html` | Cartellini da macelleria appesi (i 3 menù, con cosa è compreso), lavagna alla carta |
+| `index.html` | Intro col logo, hero con braci interattive (canvas), marquee dei tagli, i 4 passi "Dal banco alla brace" (desktop: affiancati; mobile: schede da scorrere col dito con pallini) con disegni a tratto, menù Experience con box "compreso" e cartellini da macelleria (su mobile e tablet: 3 miniature affiancate che si aprono al tocco, con "Torna ai menù"), bottone "Guarda il menù completo", Massimo (contatore 55+ anni), dove siamo |
+| `menu.html` | Cartellini da macelleria appesi (i 3 menù, con cosa è compreso) e bottone "Guarda il menù completo" |
+| `menu-completo.html` | La carta completa su lavagna (con salti alle categorie) e la lista dei vini |
 | `chi-siamo.html` | Storia di Massimo (timeline che si accende allo scroll) e come lavoriamo |
 | `contatti.html` | Info, mappa (caricata su consenso), **modulo prenotazione a forma di comanda** (precompilato dal cartellino scelto) |
 | `privacy.html` | Bozza informativa (noindex), da completare con i dati del titolare |
