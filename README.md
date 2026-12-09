@@ -26,7 +26,8 @@ Header e footer sono ripetuti in ogni pagina: se si cambia la navigazione va agg
 - [x] **CAP / comune**: 00012 Guidonia Montecelio (RM), confermato dal cliente.
 - [ ] **Modulo prenotazioni**: impostare `booking.endpoint` in `config.js` (Formspree, webhook Make/Zapier o API route Vercel + Supabase). Il modulo invia JSON in POST con: `nome, telefono, email, data, orario, persone, menu, note, privacy, inviato_il, pagina`. Opzionale: `booking.slots` per le fasce orarie.
 - [ ] **Foto**: in uso 3 foto vere (`foto-banco-brace.jpg`, `foto-tartare-fumo.jpg`, `foto-crudi.jpg`) ma in bassa risoluzione (287-382 px): sostituirle con gli originali dal telefono, stessi nomi. Le immagini generate con AI sono state rimosse.
-- [ ] **Prezzi alla carta** in `menu.html` quando il listino è definitivo.
+- [x] **Carta e vini**: in `menu.html` (sezioni `#carta` e `#vini`), trascritti da `menu_Carnova.pdf` e `Menù_vini_3.pdf` della titolare. In home la lavagna mostra 8 piatti della carta con i prezzi veri e rimanda a `menu.html#carta`.
+- [ ] **Da confermare sulla carta**: Black Angus Irlanda Sashi Beef (sul PDF "€85,00 all'etto", non pubblicato); Tartare con crema di carciofo alla romana (senza prezzo, non pubblicata); coperto e servizio (il PDF non li indica).
 - [ ] **Citazione** "Da piccolo, il mio animale preferito era la bistecca": confermare con Massimo.
 - [ ] **Privacy**: dati del titolare + validazione del consulente.
 
