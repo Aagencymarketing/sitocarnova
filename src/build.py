@@ -11,12 +11,12 @@ HEAD = """<meta charset="utf-8">
   <meta name="format-detection" content="address=no">
   <meta name="theme-color" content="#0b0807">
   <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('cn-intro'))document.documentElement.classList.add('no-intro')}catch(e){}</script>
-  <link rel="icon" href="assets/img/favicon.png?v=202612101640" type="image/png">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=202612101640">
+  <link rel="icon" href="assets/img/favicon.png?v=202612101730" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=202612101730">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Gloock&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=202612101640">"""
+  <link rel="stylesheet" href="assets/css/style.css?v=202612101730">"""
 
 ARROW = '<svg aria-hidden="true"><use href="#i-arrow"/></svg>'
 
@@ -40,8 +40,8 @@ def header(active):
 
   <header class="hdr" id="hdr">
     <a class="brand" href="index.html" aria-label="Carnova, torna alla home">
-      <img class="brand-toro" src="assets/img/logo-toro.png?v=202612101640" alt="" width="44" height="46">
-      <img class="brand-scritta" src="assets/img/logo-scritta.png?v=202612101640" alt="" width="140" height="24">
+      <img class="brand-toro" src="assets/img/logo-toro.png?v=202612101730" alt="" width="44" height="46">
+      <img class="brand-scritta" src="assets/img/logo-scritta.png?v=202612101730" alt="" width="140" height="24">
     </a>
     <nav class="nav" id="site-nav" aria-label="Navigazione principale">
       <ul class="nav-links">
@@ -71,9 +71,9 @@ FOOTER = f"""<footer class="foot">
           </div>
         </div>
       </div>
-      <div class="foot-word"><img src="assets/img/logo-scritta.png?v=202612101640" alt="" width="1400" height="241" loading="lazy"></div>
+      <div class="foot-word"><img src="assets/img/logo-scritta.png?v=202612101730" alt="" width="1400" height="241" loading="lazy"></div>
       <div class="foot-bottom">
-        <span>© <span data-year>2026</span> Carnova, braceria a vista. Via Palombarese km 18,800, Guidonia Montecelio</span>
+        <span>© <span data-year>2026</span> AR NOVA FOOD S.r.l.s., P.IVA 18692681002, sede legale Via degli Ontani 14, 00172 Roma. Carnova, braceria a vista, Via Palombarese km 18,800, Guidonia Montecelio</span>
         <a href="privacy.html">Privacy</a>
       </div>
     </div>
@@ -84,8 +84,8 @@ FOOTER = f"""<footer class="foot">
     <a class="btn btn-cu" href="contatti.html#prenota">Prenota</a>
   </div>
 
-  <script src="assets/js/config.js?v=202612101640"></script>
-  <script src="assets/js/main.js?v=202612101640" defer></script>"""
+  <script src="assets/js/config.js?v=202612101730"></script>
+  <script src="assets/js/main.js?v=202612101730" defer></script>"""
 
 GIRO = f"""<section class="giro" id="giro">
       <div class="wrap">
@@ -170,7 +170,7 @@ TAGS = """        <div class="tags">
         </div>
         <p class="tags-hint hand">tocca un cartellino per aprirlo</p>"""
 
-INTRO = """<div class="intro" aria-hidden="true"><img src="assets/img/logo-carnova.png?v=202612101640" alt="" width="1000" height="855"><div class="intro-bar"></div></div>"""
+INTRO = """<div class="intro" aria-hidden="true"><img src="assets/img/logo-carnova.png?v=202612101730" alt="" width="1000" height="855"><div class="intro-bar"></div></div>"""
 
 from carta import CARTA, VINI
 for f in SRC.glob("*.html"):

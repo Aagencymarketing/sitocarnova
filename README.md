@@ -11,7 +11,7 @@ Sito statico (HTML/CSS/JS, nessuna build) per **Carnova — Braceria a vista**, 
 | `menu-completo.html` | La carta completa su lavagna (con salti alle categorie) e la lista dei vini |
 | `chi-siamo.html` | Storia di Massimo (timeline che si accende allo scroll) e come lavoriamo |
 | `contatti.html` | Info, mappa (caricata su consenso), **modulo prenotazione a forma di comanda** (precompilato dal cartellino scelto) |
-| `privacy.html` | Informativa (noindex). Mancano ragione sociale, P.IVA e sede legale del titolare |
+| `privacy.html` | Informativa (noindex). Titolare: AR NOVA FOOD S.r.l.s., P.IVA 18692681002 |
 | `assets/js/config.js` | **Unico punto da aggiornare**: telefono, email, orari, social, endpoint prenotazioni |
 
 Caratteri: Gloock (titoli), Archivo (testo, anche in versione condensata), Kalam (scrittura a mano su lavagna/cartellini). Animazioni rispettano `prefers-reduced-motion`.
@@ -31,7 +31,9 @@ Header e footer sono ripetuti in ogni pagina: se si cambia la navigazione va agg
 - [x] Black Angus irlandese Sashi Beef pubblicato a €8,50 l'etto (sul PDF c'era "€85,00", corretto su indicazione dell'agenzia). Tartare con crema di carciofo pubblicata senza prezzo.
 - [ ] **Coperto e servizio**: il PDF non li indica, da chiedere.
 - [ ] **Citazione** "Da piccolo, il mio animale preferito era la bistecca": confermare con Massimo.
-- [ ] **Privacy**: email per le richieste inserita. Mancano ragione sociale, P.IVA, sede legale (`src/pages/privacy.html`, c'è un commento DA COMPLETARE) e la P.IVA nel footer (`src/build.py`, FOOTER). Poi validazione del consulente.
+- [x] **Dati societari**: AR NOVA FOOD S.r.l.s., P.IVA 18692681002, sede legale Via degli Ontani 14, 00172 Roma. In privacy (`src/pages/privacy.html`), nel footer (`src/build.py`, FOOTER) e nel JSON-LD della home.
+- [ ] **Art. 2250 c.c.**: per le società il sito dovrebbe riportare anche numero REA e capitale sociale. Da chiedere al commercialista e aggiungere nel footer.
+- [ ] **Privacy**: validazione del consulente.
 
 ## Regole di scrittura
 
