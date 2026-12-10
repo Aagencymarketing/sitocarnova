@@ -11,7 +11,7 @@ Sito statico (HTML/CSS/JS, nessuna build) per **Carnova — Braceria a vista**, 
 | `menu-completo.html` | La carta completa su lavagna (con salti alle categorie) e la lista dei vini |
 | `chi-siamo.html` | Storia di Massimo (timeline che si accende allo scroll) e come lavoriamo |
 | `contatti.html` | Info, mappa (caricata su consenso), **modulo prenotazione a forma di comanda** (precompilato dal cartellino scelto) |
-| `privacy.html` | Bozza informativa (noindex), da completare con i dati del titolare |
+| `privacy.html` | Informativa (noindex). Mancano ragione sociale, P.IVA e sede legale del titolare |
 | `assets/js/config.js` | **Unico punto da aggiornare**: telefono, email, orari, social, endpoint prenotazioni |
 
 Caratteri: Gloock (titoli), Archivo (testo, anche in versione condensata), Kalam (scrittura a mano su lavagna/cartellini). Animazioni rispettano `prefers-reduced-motion`.
@@ -23,7 +23,7 @@ Header e footer sono ripetuti in ogni pagina: se si cambia la navigazione va agg
 - [x] **Logo**: quello ufficiale dei proprietari (PDF vettoriale in `assets/brand/logo-carnova-originale.pdf`), renderizzato a 400 dpi e scontornato. `logo-carnova.png` (completo, hero), `logo-toro.png` (emblema), `logo-scritta.png` (scritta CARNOVA per header/footer). Se arriva un SVG vettoriale, sostituire mantenendo gli stessi nomi.
 - [x] **Telefono**: +39 352 242 7457 (in `assets/js/config.js`).
 - [x] **Orari**: mar–sab 12–15 e 19:30–23, dom 12–15, lun chiuso (`hours` e `openings` in `assets/js/config.js`; `openings` serve anche al modulo per bloccare giorni/ore di chiusura).
-- [ ] **Email, social** → `assets/js/config.js` (finché sono vuoti la riga non compare).
+- [x] **Email e social**: ristorantecarnova@gmail.com, Facebook, Instagram, TikTok (`assets/js/config.js`). Icone nel footer e nel menu mobile, profili anche nel JSON-LD della home (`src/pages/index.html`).
 - [x] **CAP / comune**: 00012 Guidonia Montecelio (RM), confermato dal cliente.
 - [x] **Modulo prenotazioni**: arriva su WhatsApp al 352 242 7457 (`booking.whatsapp` in `config.js`). Il modulo apre WhatsApp con la comanda già scritta e il cliente preme invia: il sito non salva nessun dato. Se in futuro serve un invio automatico (email, gestionale), svuotare `booking.whatsapp` e impostare `booking.endpoint`: il modulo invia JSON in POST con `nome, telefono, email, data, orario, persone, menu, note, privacy, inviato_il, pagina`.
 - [ ] **Foto**: in uso 3 foto vere (`foto-banco-brace.jpg`, `foto-tartare-fumo.jpg`, `foto-crudi.jpg`) ma in bassa risoluzione (287-382 px): sostituirle con gli originali dal telefono, stessi nomi. Le immagini generate con AI sono state rimosse.
@@ -31,7 +31,7 @@ Header e footer sono ripetuti in ogni pagina: se si cambia la navigazione va agg
 - [x] Black Angus irlandese Sashi Beef pubblicato a €8,50 l'etto (sul PDF c'era "€85,00", corretto su indicazione dell'agenzia). Tartare con crema di carciofo pubblicata senza prezzo.
 - [ ] **Coperto e servizio**: il PDF non li indica, da chiedere.
 - [ ] **Citazione** "Da piccolo, il mio animale preferito era la bistecca": confermare con Massimo.
-- [ ] **Privacy**: dati del titolare + validazione del consulente.
+- [ ] **Privacy**: email per le richieste inserita. Mancano ragione sociale, P.IVA, sede legale (`src/pages/privacy.html`, c'è un commento DA COMPLETARE) e la P.IVA nel footer (`src/build.py`, FOOTER). Poi validazione del consulente.
 
 ## Regole di scrittura
 

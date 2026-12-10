@@ -25,7 +25,7 @@ window.CARNOVA = {
   phone: "+39 352 242 7457",
   // Solo cifre con prefisso internazionale, es. "393331234567"
   whatsapp: "",
-  email: "",
+  email: "ristorantecarnova@gmail.com",
 
   // Es. [{ days: "Martedì – Venerdì", time: "19:30 – 23:30" }, { days: "Sabato e Domenica", time: "12:30 – 15:00 · 19:30 – 23:30" }]
   hours: [
@@ -47,9 +47,9 @@ window.CARNOVA = {
   },
 
   social: {
-    instagram: "",  // URL completo
-    facebook: "",
-    tiktok: ""
+    instagram: "https://www.instagram.com/ristorantecarnova/",  // URL completo
+    facebook: "https://www.facebook.com/ristorantecarnova",
+    tiktok: "https://www.tiktok.com/@ristorante_carnova"
   },
 
   booking: {
