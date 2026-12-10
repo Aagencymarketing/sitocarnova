@@ -10,7 +10,7 @@ window.CARNOVA = {
 
   address: {
     street: "Via Palombarese km 18,800",
-    locality: "Santa Lucia",
+    locality: "",
     city: "Guidonia Montecelio",
     province: "RM",
     postalCode: "00012",

@@ -1,6 +1,6 @@
 # Carnova — sito web
 
-Sito statico (HTML/CSS/JS, nessuna build) per **Carnova — Braceria a vista**, Via Palombarese km 18,800, Santa Lucia.
+Sito statico (HTML/CSS/JS, nessuna build) per **Carnova — Braceria a vista**, Via Palombarese km 18,800, 00012 Guidonia Montecelio (RM).
 
 ## Struttura
 

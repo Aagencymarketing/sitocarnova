@@ -426,13 +426,12 @@
   $$("[data-info]").forEach(function (el) {
     switch (el.getAttribute("data-info")) {
       case "address":
-        el.textContent = [addr.street, [addr.postalCode, addr.locality].filter(Boolean).join(" ")].filter(Boolean).join(", ") + ",";
-        if (addr.city) {
-          el.appendChild(document.createElement("br"));
-          el.appendChild(document.createTextNode(addr.city + (addr.province ? " (" + addr.province + ")" : "")));
-        }
+        // riga 1: via; riga 2: CAP, frazione (se c'è), comune e provincia
+        el.textContent = (addr.street || "") + ",";
+        var line2 = [addr.postalCode, addr.locality, addr.city ? addr.city + (addr.province ? " (" + addr.province + ")" : "") : ""].filter(Boolean).join(" ");
+        if (line2) { el.appendChild(document.createElement("br")); el.appendChild(document.createTextNode(line2)); }
         break;
-      case "address-short": el.textContent = (addr.street || "") + (addr.locality ? ", " + addr.locality : ""); break;
+      case "address-short": el.textContent = [addr.street, addr.locality || addr.city].filter(Boolean).join(", "); break;
       case "maps": el.setAttribute("href", mapsUrl); break;
       case "phone":
         if (C.phone) { el.textContent = C.phone; if (el.tagName === "A") el.setAttribute("href", telHref); } else pending(el);
