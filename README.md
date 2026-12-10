@@ -49,6 +49,26 @@ CSS e JS sono richiamati con `?v=AAAAMMGGhhmm` e serviti con `max-age=0, must-re
 - [x] **Menù**: sono i 3 menù Carnova Experience delle locandine ufficiali (Tagliata €35, Filetto €39, Costata e Fiorentina €45; antipasti, contorno a scelta e acqua compresi). Non esiste un PDF a parte. Le locandine non vanno pubblicate: le foto sono generate con AI.
 - [x] **Link Google Maps**: `mapsUrl` in config.js = link "Condividi" della scheda Google (usato da tutti i "Come arrivare").
 
+## Come si modifica (importante)
+
+Le pagine `.html` nella radice **sono generate**: non vanno modificate a mano, altrimenti la build successiva sovrascrive le modifiche.
+
+- Testi delle pagine: `src/pages/*.html`
+- Header, footer, `<head>`, i 3 cartellini dei menù Experience: `src/build.py` (variabili `HEAD`, `header()`, `FOOTER`, `TAGS`)
+- Carta e vini (pagina `menu-completo.html`): `src/carta.py`
+- Indirizzo, telefono, orari, link Maps, social, endpoint prenotazioni: `assets/js/config.js` (non serve la build)
+- Stile: `assets/css/style.css`; animazioni e logica: `assets/js/main.js`
+
+Dopo ogni modifica in `src/`:
+
+```bash
+python3 src/build.py
+```
+
+Se cambiano CSS o JS, aggiornare prima il numero `?v=` in `src/build.py` (vedi **Cache**), poi rilanciare la build.
+
+`src/materiale/` contiene i PDF originali di carta e vini della titolare. `src/tools/` contiene gli script usati per scontornare il logo dal PDF. La cartella `src/` non viene pubblicata (`.vercelignore`).
+
 ## Sviluppo locale
 
 ```bash
@@ -57,4 +77,4 @@ python3 -m http.server 8000
 
 ## Deploy
 
-Vercel, progetto statico: nessun build command, output directory = root. `vercel.json` abilita gli URL puliti (`/menu`, `/contatti`).
+Vercel, progetto statico: nessun build command su Vercel (la build si lancia in locale e si committano gli `.html` generati), output directory = root. Ogni push sul branch di produzione pubblica il sito su carnova.vercel.app. `vercel.json` abilita gli URL puliti (`/menu`, `/contatti`).

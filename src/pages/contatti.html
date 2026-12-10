@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <!-- @head -->
+  <title>Prenota | Carnova, Via Palombarese km 18,800</title>
+  <meta name="description" content="Prenota un tavolo da Carnova, braceria a vista in Via Palombarese km 18,800, Guidonia Montecelio. Indirizzo, contatti, orari e modulo di prenotazione.">
+  <meta property="og:title" content="Prenota da Carnova">
+  <meta property="og:description" content="Via Palombarese km 18,800, Guidonia Montecelio. Ti teniamo il tavolo.">
+  <meta property="og:image" content="assets/img/logo-carnova.png?v=202612031003">
+</head>
+<body class="page-contatti">
+  <!-- @header:contatti -->
+
+  <main id="main">
+    <section class="phero" id="prenota">
+      <div class="wrap">
+        <span class="kicker">Contatti e prenotazioni</span>
+        <h1 class="split"><span class="l">Ti teniamo</span><span class="l l2">il tavolo.</span></h1>
+        <div class="phero-row">
+          <p class="lede fade">Compila la comanda: ti richiamiamo per confermare. Per gruppi o richieste particolari scrivilo nelle note.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="prenota">
+      <div class="wrap prenota-grid">
+
+        <aside class="fade">
+          <ul class="info">
+            <li><b>Indirizzo</b><span data-info="address">Via Palombarese km 18,800, 00012 Guidonia Montecelio (RM)</span></li>
+            <li><b>Telefono</b><a data-info="phone" href="#">In arrivo</a></li>
+            <li><b>Email</b><a data-info="email" href="#">In arrivo</a></li>
+            <li><b>Orari</b><span data-info="hours">Orari in arrivo</span></li>
+          </ul>
+          <div class="map">
+            <div class="map-consent">
+              <p>La mappa è di Google Maps. Caricandola accetti i cookie di Google.</p>
+              <button class="btn btn-line" type="button" data-load-map>Mostra la mappa</button>
+              <a data-info="maps" href="#" target="_blank" rel="noopener">Apri in Google Maps</a>
+            </div>
+          </div>
+        </aside>
+
+        <div class="comanda-shadow fade">
+          <div class="comanda">
+            <div class="comanda-head">
+              <h2>Comanda</h2>
+              <div class="no">tavolo per<span id="comanda-pax"></span></div>
+            </div>
+
+            <!-- MODULO PRENOTAZIONI: l'invio si attiva impostando booking.endpoint in assets/js/config.js -->
+            <form id="booking-form" novalidate>
+              <div class="c-grid">
+                <div class="field">
+                  <label for="b-name">Nome e cognome</label>
+                  <input id="b-name" name="nome" type="text" autocomplete="name" required placeholder="Mario Rossi">
+                  <span class="field-error" aria-live="polite"></span>
+                </div>
+                <div class="field">
+                  <label for="b-phone">Telefono</label>
+                  <input id="b-phone" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required placeholder="333 123 4567">
+                  <span class="field-error" aria-live="polite"></span>
+                </div>
+                <div class="field full">
+                  <label for="b-email">Email <span class="opt">(se vuoi)</span></label>
+                  <input id="b-email" name="email" type="email" autocomplete="email" placeholder="nome@email.it">
+                  <span class="field-error" aria-live="polite"></span>
+                </div>
+                <div class="field">
+                  <label for="b-date">Giorno</label>
+                  <input id="b-date" name="data" type="date" required>
+                  <span class="field-error" aria-live="polite"></span>
+                </div>
+                <div class="field" data-time-field>
+                  <label for="b-time">Ora</label>
+                  <span class="field-error" aria-live="polite" style="order:2"></span>
+                </div>
+                <div class="field">
+                  <label for="b-guests">Quanti siete</label>
+                  <div class="guests">
+                    <button type="button" data-step="-1" aria-label="Una persona in meno">−</button>
+                    <input id="b-guests" name="persone" type="number" min="1" inputmode="numeric" required placeholder="0">
+                    <button type="button" data-step="1" aria-label="Una persona in più">+</button>
+                  </div>
+                  <span class="field-error" aria-live="polite"></span>
+                </div>
+                <div class="field">
+                  <label for="b-menu">Menù <span class="opt">(se lo sai già)</span></label>
+                  <select id="b-menu" name="menu">
+                    <option value="">Decido al tavolo</option>
+                    <option value="tagliata">Tagliata (€35)</option>
+                    <option value="filetto">Filetto (€39)</option>
+                    <option value="costata">Costata e Fiorentina (€45)</option>
+                    <option value="carta">Alla carta</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label for="b-notes">Note <span class="opt">(allergie, compleanni, seggiolone)</span></label>
+                  <textarea id="b-notes" name="note" rows="3" placeholder="Scrivi qui"></textarea>
+                </div>
+                <div class="hp" aria-hidden="true">
+                  <label for="b-website">Lascia vuoto</label>
+                  <input id="b-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+                <div class="field field-check full">
+                  <label class="check">
+                    <input type="checkbox" name="privacy" value="accettata" required>
+                    <span>Ho letto l'<a href="privacy.html" target="_blank">informativa privacy</a> e acconsento al trattamento dei dati per gestire la prenotazione.</span>
+                  </label>
+                  <span class="field-error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="comanda-foot">
+                <small>La prenotazione vale dopo la nostra chiamata di conferma.</small>
+                <button class="btn" type="submit">Invia la comanda {ARROW}</button>
+              </div>
+              <div class="form-status" role="status" aria-live="polite"></div>
+            </form>
+            <div class="stamp" aria-hidden="true">Ricevuta<br>Carnova</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- @footer -->
+</body>
+</html>
