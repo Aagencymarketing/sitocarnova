@@ -59,6 +59,10 @@ window.CARNOVA = {
     // non invia nulla e invita a telefonare.
     endpoint: "",
 
+    // Numero WhatsApp che riceve le prenotazioni (solo cifre, con 39 davanti).
+    // Se compilato, il modulo apre WhatsApp con la comanda già scritta e ha la precedenza su endpoint.
+    whatsapp: "393522427457",
+
     // Fasce orarie del modulo. Se vuoto, compare un campo orario libero.
     // Es. ["12:30", "13:00", "13:30", "19:30", "20:00", "20:30", "21:00", "21:30"]
     slots: [],

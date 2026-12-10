@@ -573,6 +573,33 @@
     data.inviato_il = new Date().toISOString();
     data.pagina = window.location.href;
 
+    // Prenotazione su WhatsApp: apre la chat col messaggio già scritto, il cliente preme invia
+    if (booking.whatsapp) {
+      var giorni = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
+      var mesi = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+      var dt = data.data ? new Date(data.data + "T12:00:00") : null;
+      var quando = dt ? giorni[dt.getDay()] + " " + dt.getDate() + " " + mesi[dt.getMonth()] : "";
+      var menuSel = $("#b-menu", form);
+      var menuTxt = menuSel && menuSel.selectedIndex >= 0 ? menuSel.options[menuSel.selectedIndex].text : "";
+      var righe = [
+        "Ciao Carnova, vorrei prenotare un tavolo.",
+        "",
+        "Nome: " + data.nome,
+        "Telefono: " + data.telefono,
+        data.email ? "Email: " + data.email : "",
+        "Giorno: " + quando,
+        "Ora: " + (data.orario || ""),
+        "Persone: " + data.persone,
+        menuTxt ? "Menù: " + menuTxt : "",
+        data.note ? "Note: " + data.note : ""
+      ].filter(function (r, i) { return r !== "" || i === 1; });
+      var waUrl = "https://wa.me/" + booking.whatsapp + "?text=" + encodeURIComponent(righe.join("\n"));
+      var win = window.open(waUrl, "_blank", "noopener");
+      if (!win) window.location.href = waUrl;
+      showStatus("ok", "<strong>Ti abbiamo aperto WhatsApp con la comanda già scritta.</strong> Premi invia e ti confermiamo il tavolo. Non si è aperto? <a href=\"" + waUrl + "\" target=\"_blank\" rel=\"noopener\">Tocca qui</a>.");
+      return;
+    }
+
     if (!booking.endpoint) {
       showStatus("info", "<strong>Le prenotazioni online partono a breve.</strong> " + (C.phone ? 'Intanto chiamaci al <a href="' + telHref + '">' + C.phone + "</a>." : "Intanto contattaci per telefono."));
       return;
