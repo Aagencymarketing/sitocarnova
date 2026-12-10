@@ -67,6 +67,8 @@ Dopo ogni modifica in `src/`:
 python3 src/build.py
 ```
 
+La build genera anche `sitemap.xml` (tutte le pagine tranne quelle in `noindex`) e aggiunge in ogni pagina `canonical` e `og:url` sul dominio ufficiale (`SITE` in `src/build.py`, oggi `https://ristorantecarnova.it`). `robots.txt` e l'immagine di anteprima per WhatsApp e Facebook (`assets/img/og-carnova.jpg`, 1200x630) stanno nella radice e in `assets/img`.
+
 Se cambiano CSS o JS, aggiornare prima il numero `?v=` in `src/build.py` (vedi **Cache**), poi rilanciare la build.
 
 `src/materiale/` contiene i PDF originali di carta e vini della titolare. `src/tools/` contiene gli script usati per scontornare il logo dal PDF. La cartella `src/` non viene pubblicata (`.vercelignore`).

@@ -6,6 +6,9 @@ ROOT = HERE.parent
 SRC = HERE / "pages"
 import sys; sys.path.insert(0, str(HERE))
 
+# Dominio ufficiale: usato per canonical, og:url e sitemap.xml
+SITE = "https://ristorantecarnova.it"
+
 HEAD = """<meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="format-detection" content="address=no">
@@ -175,10 +178,30 @@ INTRO = """<div class="intro" aria-hidden="true"><img src="assets/img/logo-carno
 from carta import CARTA, VINI
 for f in SRC.glob("*.html"):
     s = f.read_text()
-    s = s.replace("<!-- @head -->", HEAD)
+    path = "/" if f.stem == "index" else "/" + f.stem
+    url = SITE + path
+    meta = (f'\n  <link rel="canonical" href="{url}">'
+            f'\n  <meta property="og:url" content="{url}">'
+            '\n  <meta property="og:site_name" content="Carnova">'
+            '\n  <meta name="twitter:card" content="summary_large_image">')
+    s = s.replace("<!-- @head -->", HEAD + meta)
     s = re.sub(r"<!-- @header:([\w-]+) -->", lambda m: header(m.group(1)), s)
     s = s.replace("<!-- @footer -->", FOOTER).replace("<!-- @tags -->", TAGS).replace("<!-- @intro -->", INTRO).replace("<!-- @carta -->", CARTA).replace("<!-- @vini -->", VINI)
     s = s.replace("{ARROW}", ARROW)
     assert "<!-- @" not in s, f.name
     (ROOT / f.name).write_text(s)
     print("ok", f.name)
+
+# sitemap.xml: tutte le pagine tranne quelle in noindex (privacy)
+urls = []
+for f in sorted(SRC.glob("*.html")):
+    if 'name="robots" content="noindex"' in f.read_text():
+        continue
+    urls.append(SITE + ("/" if f.stem == "index" else "/" + f.stem))
+urls.sort(key=lambda u: (u != SITE + "/", u))
+(ROOT / "sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n'
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls)
+    + "</urlset>\n")
+print("ok sitemap.xml")
